@@ -181,6 +181,20 @@ function make(name,avg=50){return{name,score:start,visits:[],darts:0,high:0,fini
 function save(){undoStack.push(JSON.stringify({players,turn,visits,shots,current,matchDone,sets,legs}));if(undoStack.length>60)undoStack.shift()}
 function celebrate(kind,detail=''){const wrap=$('celebration'),card=$('celebrationCard');card.className='celebrate-card '+(kind==='180'?'celebrate-180':kind==='fish'?'celebrate-fish':'celebrate-high');$('fishingScene').classList.toggle('hidden',kind!=='fish');$('highFinishScene').classList.toggle('hidden',kind!=='high');if(kind==='high')$('highFinishScore').textContent=detail;$('celebrationTitle').textContent=kind==='180'?'180!':kind==='fish'?'170!':'HIGH FINISH';$('celebrationSub').textContent=kind==='180'?'ONE HUNDRED AND EIGHTY!':kind==='fish'?'BIG FISH!':detail+' CHECKOUT!';wrap.classList.remove('show');void wrap.offsetWidth;wrap.classList.add('show');clearTimeout(window.dartzoneCelebrationTimer);window.dartzoneCelebrationTimer=setTimeout(()=>wrap.classList.remove('show'),kind==='fish'?3200:kind==='high'?4200:2500)}
 
+function announceCheckoutTurn(delay=900){
+ const announcedTurn=turn;
+ setTimeout(()=>{
+  if(turn!==announcedTurn||current!==0||matchDone)return;
+  const p=players[turn];
+  if(!p||p.score<2||p.score>170)return;
+  if(p.score===170){
+   say('You have 170 remaining. You have the chance of big fish!');
+  }else{
+   say('You have '+p.score+' remaining.');
+  }
+ },delay);
+}
+
 function addDart(v){
  if(matchDone)return;
  if(!Number.isInteger(v)||v<0||v>60)return;
@@ -192,8 +206,9 @@ function addDart(v){
  if(bust){
   p.turnSum-=shots.reduce((a,b)=>a+b,0);
   p.visits.push(0);visits.push({name:p.name,score:0});
-  toast(tr('bust'));say('Bust. '+before+' remaining.');
+  toast(tr('bust'));say('Bust.');
   shots=[];current=0;turn=(turn+1)%players.length;
+  announceCheckoutTurn(1100);
  }else{
   p.score=remaining;p.turnSum+=v;
   if(remaining===0){
@@ -219,12 +234,13 @@ function addDart(v){
    say(callerText(visit,remaining));
    if(visit===180)celebrate('180');else if(visit===170)celebrate('fish','170');
    shots=[];current=0;turn=(turn+1)%players.length;
-  }else say(String(v)+'. '+remaining+' remaining.');
+   announceCheckoutTurn(1100);
+  }else say(callerText(v,remaining));
  }
  render();if(!matchDone&&players[turn]?.bot)setTimeout(botDart,500);
 }
 
-function callerText(v,r){if(v===180)return'ONE HUNDRED AND EIGHTY!';if(v===140)return'One hundred and forty!';if(v===100)return'One hundred!';return v+' scored. '+r+' remaining.'}
+function callerText(v,r){if(v===180)return'ONE HUNDRED AND EIGHTY!';if(v===140)return'One hundred and forty!';if(v===100)return'One hundred!';return v+' scored.'}
 function botDart(){if(matchDone||!players[turn]?.bot)return;let avg=players[turn].botAverage||+$('botAverage').value||botAverage;let v=Math.max(0,Math.min(60,Math.round(avg/3+(Math.random()-.5)*avg/2)));addDart(v)}
 
 function checkoutTargets(){
