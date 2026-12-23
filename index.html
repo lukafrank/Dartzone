@@ -645,3 +645,45 @@ document.querySelectorAll('.training-card').forEach(c=>c.addEventListener('click
 @keyframes hfScore{from{transform:translateX(-50%) scale(.92);opacity:.8}to{transform:translateX(-50%) scale(1.12);opacity:1}}
 @media(prefers-reduced-motion:reduce){.hf-ring,.hf-score{animation:none!important}}
 </style>
+
+
+<style>
+/* BIG FISH MOBILE/TABLET ANIMATION FIX
+   Re-enable the fishing motion on touch devices and when the OS requests reduced motion.
+   The celebration is a deliberate game effect, so it must animate on phones/tablets too. */
+@media (max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #celebration.show #fishingScene:not(.hidden) .fishing-rod {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzCast 1.45s ease-in-out infinite alternate!important;
+    animation:dzCast 1.45s ease-in-out infinite alternate!important;
+    will-change:transform;
+  }
+  #celebration.show #fishingScene:not(.hidden) .fishing-line {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzLine 1.45s ease-in-out infinite alternate!important;
+    animation:dzLine 1.45s ease-in-out infinite alternate!important;
+    will-change:transform,height;
+  }
+  #celebration.show #fishingScene:not(.hidden) .fish {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzFish 1.15s cubic-bezier(.35,.05,.6,1) infinite!important;
+    animation:dzFish 1.15s cubic-bezier(.35,.05,.6,1) infinite!important;
+    will-change:transform;
+  }
+  #celebration.show #fishingScene:not(.hidden) .water {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzRipple .8s ease-in-out infinite alternate!important;
+    animation:dzRipple .8s ease-in-out infinite alternate!important;
+    will-change:transform,opacity;
+  }
+  #celebration.show #fishingScene:not(.hidden)::after {
+    -webkit-animation:dzSplash .65s ease-in-out infinite alternate!important;
+    animation:dzSplash .65s ease-in-out infinite alternate!important;
+    will-change:transform,opacity;
+  }
+}
+</style>
