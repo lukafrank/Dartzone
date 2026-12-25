@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DARTZONE · by Luka</title>
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#171b2a;--muted:#7b8496;--line:#e4e7ef;--purple:#5947f5;--purple2:#eeeaff;--orange:#ff713e;--lime:#c8ff36;--blue:#55a9ff;--navy:#19243a;--shadow:0 12px 35px #29345b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1500px;margin:auto;padding:16px 22px 24px}.top{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:13px}.logo{height:56px;width:56px;border-radius:19px;background:var(--purple);display:grid;place-items:center;color:#fff;font-size:27px;box-shadow:0 8px 20px #5947f533}.brandname{font-size:clamp(23px,3vw,34px);font-weight:950;letter-spacing:-1.3px}.brandname span{color:var(--purple)}.slogan{font-size:10px;letter-spacing:3px;color:#8a91a1;font-weight:800;margin-top:1px}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 3px 10px #17213a08}.btn:hover{border-color:#b9b2ff}.btn.primary{background:var(--purple);color:white;border-color:var(--purple);box-shadow:0 7px 16px #5947f52b}.btn.dark{background:#171b2a;color:#fff;border-color:#171b2a}.btn.blue{background:#277be9;color:white;border-color:#277be9}.nav{display:flex;gap:10px;margin:26px 0 34px;flex-wrap:wrap}.nav button{border:0;background:transparent;color:#697386;padding:14px 22px;border-radius:14px;font-weight:800}.nav button.active{background:#171b2a;color:white;box-shadow:0 8px 16px #11182716}.page{display:none}.page.active{display:block}.page-title{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:0;font-weight:950}.lead{color:var(--muted);margin:7px 0 26px}.grid-setup{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}.card{background:var(--card);border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow)}.card h2{margin:0 0 7px;font-size:26px;letter-spacing:-.6px}.muted{color:var(--muted)}.players-list{margin-top:22px}.setup-player{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #eff0f4}.avatar{width:54px;height:54px;border-radius:17px;background:var(--purple);color:white;display:grid;place-items:center;font-weight:900}.setup-player:nth-child(2) .avatar{background:var(--orange)}.setup-player input{border:0;outline:0;font-size:19px;font-weight:800;width:100%;min-width:0;color:var(--ink);background:transparent!important;caret-color:var(--purple);padding:8px 4px;border-radius:8px}.setup-player input::placeholder{color:var(--muted);opacity:1}body.dark .setup-player input{background:transparent!important;color:#f4f5fa!important;-webkit-text-fill-color:#f4f5fa}body.dark .setup-player input:focus{background:#24283a!important}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:24px}.field label{display:block;color:#697386;font-size:14px;font-weight:750;margin-bottom:8px}.field select,.field input{width:100%;background:#f5f6fb;border:1px solid #e6e8f0;border-radius:13px;padding:14px;color:var(--ink);font-weight:750}.seg{display:flex;background:#f3f4fa;border:1px solid #e6e8f0;border-radius:15px;padding:5px;gap:4px}.seg button{border:0;background:transparent;color:#596477;border-radius:11px;padding:13px 10px;flex:1;font-weight:800}.seg button.selected{background:var(--purple);color:#fff;box-shadow:0 5px 12px #5947f533}.rules{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.6}.startrow{margin-top:23px;display:flex;gap:10px;flex-wrap:wrap}.camera{margin-top:24px;border:1px solid var(--line);border-radius:17px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;font-weight:800}.beta{color:var(--purple);border:1px solid #aaa1ff;border-radius:30px;padding:4px 10px;font-weight:600;margin-left:8px}.toggle{width:54px;height:30px;border-radius:30px;background:#dfe2eb;padding:4px}.toggle:after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002}.toggle.on{background:var(--purple)}.toggle.on:after{margin-left:24px}.optionsbar{margin-top:20px;border:1px solid var(--line);background:white;border-radius:17px;padding:16px;font-weight:800}.playtop{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}.playtop h2{font-size:27px;margin:0}.playgrid{display:grid;grid-template-columns:1fr 1fr 1.75fr;gap:16px}.scorecard{min-height:500px;display:flex;flex-direction:column;border:2px solid transparent}.scorecard.active{background:#f0edff;border:2px solid var(--purple)}.scorehead{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:900}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:10px;background:var(--purple)}.scorecard:nth-child(2) .dot{background:var(--orange)}.turnline{display:flex;justify-content:space-between;margin-top:18px;font-weight:800}.scorebig{font-size:clamp(72px,8vw,112px);font-weight:950;letter-spacing:-5px;text-align:center;margin:auto 0;line-height:1}.dartboxes{display:flex;gap:8px}.dartbox{height:66px;flex:1;border:1px solid #e4e6ed;border-radius:13px;background:#f7f8fb;display:grid;place-items:center;font-size:20px;font-weight:850}.scorefoot{display:flex;justify-content:space-between;color:var(--muted);margin-top:17px}.boardcard{padding:22px;display:flex;flex-direction:column}.boardtop{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:#687386}.board{width:min(100%,510px);aspect-ratio:1;border-radius:50%;margin:24px auto 16px;position:relative;background:conic-gradient(from -9deg,#a8ff35 0 9deg,#19243a 9deg 18deg,#56aaff 18deg 27deg,#19243a 27deg 36deg,#a8ff35 36deg 45deg,#19243a 45deg 54deg,#56aaff 54deg 63deg,#19243a 63deg 72deg,#a8ff35 72deg 81deg,#19243a 81deg 90deg,#56aaff 90deg 99deg,#19243a 99deg 108deg,#a8ff35 108deg 117deg,#19243a 117deg 126deg,#56aaff 126deg 135deg,#19243a 135deg 144deg,#a8ff35 144deg 153deg,#19243a 153deg 162deg,#56aaff 162deg 171deg,#19243a 171deg 180deg,#a8ff35 180deg 189deg,#19243a 189deg 198deg,#56aaff 198deg 207deg,#19243a 207deg 216deg,#a8ff35 216deg 225deg,#19243a 225deg 234deg,#56aaff 234deg 243deg,#19243a 243deg 252deg,#a8ff35 252deg 261deg,#19243a 261deg 270deg,#56aaff 270deg 279deg,#19243a 279deg 288deg,#a8ff35 288deg 297deg,#19243a 297deg 306deg,#56aaff 306deg 315deg,#19243a 315deg 324deg,#a8ff35 324deg 333deg,#19243a 333deg 342deg,#56aaff 342deg 351deg,#19243a 351deg 360deg);border:8px solid #101827;box-shadow:0 14px 25px #10182730}.board:before{content:"";position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle,#56aaff 0 16%,#101827 16.5% 19%,#a8ff35 19.5% 56%,#101827 56.5% 61%,#56aaff 61.5% 66%,#101827 66.5%);border:4px solid #101827}.board:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -9deg,transparent 0 17.4deg,#101827 17.4deg 18deg);pointer-events:none}.board-center{position:absolute;z-index:2;inset:40%;display:grid;place-items:center;color:white;font-size:22px;font-weight:900}.board-number{position:absolute;z-index:2;left:50%;top:50%;font-weight:900;font-size:clamp(11px,1.8vw,20px);color:#fff;transform-origin:0 0}.board-note{text-align:center;color:var(--muted);font-size:13px}.scoreentry{display:flex;gap:9px;margin-top:14px}.scoreentry input{min-width:0;flex:1;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:23px;font-weight:900;background:#f7f8fb;color:var(--ink)}.keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}.keypad button{border:1px solid var(--line);background:#f5f6fa;border-radius:11px;padding:11px 5px;font-weight:850}.keypad button:hover{background:var(--purple2);border-color:#bdb5ff}.keypad .miss{background:#fff0eb;color:#c94c27}.stats-guide{margin:18px 0 20px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#f8f9fd}
+.stats-guide-title{font-weight:900;font-size:16px;margin-bottom:12px}
+.stats-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats-guide-grid>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px}
+.stats-guide-grid strong{display:block;font-size:13px;margin-bottom:5px}
+.stats-guide-grid span{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.achievement{display:flex;align-items:center;gap:12px;min-height:82px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.achievement.locked{opacity:.62;filter:grayscale(.45)}
+.achievement-icon{font-size:28px;flex:0 0 36px;text-align:center}
+.achievement strong{display:block;font-size:14px}
+.achievement small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:4px}
+.achievement-player{grid-column:1/-1;font-weight:950;margin:12px 0 0;padding-bottom:7px;border-bottom:1px solid var(--line)}
+@media(max-width:680px){.stats-guide-grid,.achievement-list{grid-template-columns:1fr}}
+.statsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}.stat{background:#f6f7fb;border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted);font-weight:750}.history{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:#f4f5f9;border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:750}.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.footer{text-align:center;color:#9298a6;font-size:12px;padding:35px 0 8px;font-weight:700;letter-spacing:1px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#171b2a;color:white;border-radius:14px;padding:13px 20px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.hidden{display:none!important}
+/* Match celebrations */
+.celebration{position:fixed;inset:0;z-index:1000;display:none;place-items:center;background:#090d19d9;backdrop-filter:blur(7px);overflow:hidden}.celebration.show{display:grid}.celebrate-card{text-align:center;color:#fff;animation:celebratePop .65s cubic-bezier(.2,.8,.2,1) both}.celebrate-title{font-size:clamp(54px,12vw,130px);font-weight:1000;letter-spacing:-5px;line-height:1;text-shadow:0 8px 35px #0008}.celebrate-sub{font-size:clamp(17px,3vw,30px);font-weight:900;letter-spacing:4px;color:#c7ff43;margin-top:12px}.celebrate-180 .celebrate-title{color:#c7ff43;text-shadow:0 0 25px #c7ff43aa,0 8px 30px #000}.fishing-scene{height:170px;width:min(560px,85vw);position:relative;margin:0 auto 4px}.fishing-rod{position:absolute;width:270px;height:7px;left:8%;top:45%;background:linear-gradient(90deg,#d9a64c,#f4df9a);border-radius:8px;transform:rotate(-25deg);transform-origin:left center;animation:castRod 1.15s ease-in-out infinite alternate}.fishing-line{position:absolute;left:57%;top:22%;height:100px;width:2px;background:#fff;transform:rotate(12deg);animation:lineSwing 1.15s ease-in-out infinite alternate}.fish{position:absolute;font-size:75px;left:54%;top:58px;animation:fishJump .9s ease-in-out infinite alternate;filter:drop-shadow(0 8px 8px #0008)}.water{position:absolute;bottom:8px;left:32%;width:40%;height:28px;border-bottom:5px solid #55aaff;border-radius:50%;box-shadow:0 8px 0 -3px #55aaff66}.celebrate-fish .celebrate-title{color:#56aaff;text-shadow:0 0 25px #56aaff99}.celebrate-high .celebrate-title{color:#ffd36a;text-shadow:0 0 25px #ffd36a99}@keyframes celebratePop{0%{transform:scale(.35) rotate(-5deg);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes castRod{from{transform:rotate(-38deg)}to{transform:rotate(-12deg)}}@keyframes lineSwing{from{transform:rotate(-7deg);height:80px}to{transform:rotate(22deg);height:112px}}@keyframes fishJump{from{transform:translate(-18px,12px) rotate(-14deg)}to{transform:translate(24px,-35px) rotate(12deg)}}
+
+body.dark{--bg:#0d0e13;--card:#171923;--ink:#f4f5fa;--muted:#a0a5b4;--line:#303342;--purple2:#29234b;--shadow:0 12px 35px #0004}body.dark .field select,body.dark .field input,body.dark .seg,body.dark .scoreentry input,body.dark .keypad button,body.dark .dartbox,body.dark .stat,body.dark .chip{background:#202330;color:var(--ink);border-color:#383b4c}body.dark .btn,body.dark .camera,body.dark .optionsbar{background:#191c27;color:var(--ink);border-color:#343747}body.dark .btn.primary,body.dark .btn.dark,body.dark .btn.blue{color:white}body.dark .scorecard.active{background:#24203d}body.dark .scorecard{background:var(--card)}body.dark .scorecard.active .dartbox{background:#2b2744}
+@media(max-width:1000px){.playgrid{grid-template-columns:1fr 1fr}.boardcard{grid-column:1/-1}.board{width:min(100%,430px)}.scorecard{min-height:390px}.grid-setup{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.app{padding:10px}.top{height:auto;padding:6px 0 14px}.logo{width:43px;height:43px}.top-actions .optional{display:none}.nav{margin:18px 0 24px;gap:2px}.nav button{padding:11px 12px;font-size:13px}.grid-setup,.playgrid,.settingsgrid{grid-template-columns:1fr}.card{padding:19px;border-radius:20px}.scorecard{min-height:330px}.boardcard{grid-column:auto}.board{width:min(100%,340px)}.fieldgrid{gap:10px}.statsgrid{grid-template-columns:repeat(2,1fr)}.scorebig{font-size:80px}.top-actions .btn{padding:10px}.brandname{font-size:23px}.slogan{letter-spacing:1.7px}}
+
+/* Compacte DARTZONE-Oberfläche */
+.app{max-width:1380px;padding:10px 18px 14px}.top{height:62px}.logo{width:44px;height:44px;border-radius:14px;font-size:22px}.nav{margin:12px 0 16px;gap:6px}.nav button{padding:10px 16px}.page-title{font-size:34px}.lead{margin:4px 0 14px}.grid-setup{gap:14px}.card{padding:18px;border-radius:19px}.card h2{font-size:21px}.players-list{margin-top:12px}.setup-player{padding:9px 0}.avatar{width:42px;height:42px;border-radius:13px}.fieldgrid{gap:10px;margin-top:14px}.field select,.field input{padding:10px}.seg button{padding:9px 7px}.rules{margin-top:12px}.startrow{margin-top:14px}.camera{margin-top:14px;padding:11px 14px}.optionsbar{margin-top:12px;padding:12px}.playtop{margin-bottom:12px}.playtop h2{font-size:22px}.playgrid{grid-template-columns:.82fr .82fr 1.25fr;gap:12px}.scorecard{min-height:360px;padding:15px}.scorehead{font-size:18px}.turnline{margin-top:10px;font-size:13px}.scorebig{font-size:clamp(58px,6vw,82px);letter-spacing:-3px}.dartbox{height:46px;border-radius:10px}.scorefoot{margin-top:11px;font-size:13px}.boardcard{padding:16px}.board{width:min(100%,390px);margin:12px auto 10px;border:7px solid #111827}.board-note{font-size:12px}.scoreentry{margin-top:9px}.scoreentry input{padding:10px 12px;font-size:20px}.keypad{gap:5px;margin-top:7px}.keypad button{padding:8px 4px}.startrow{margin-top:9px}.statsgrid{gap:9px;margin-top:12px}.stat{padding:12px}.stat strong{font-size:22px}.footer{padding:17px 0 5px}
+@media(max-width:1000px){.playgrid{grid-template-columns:1fr 1fr}.boardcard{grid-column:1/-1}.board{width:min(100%,360px)}.scorecard{min-height:320px}}
+@media(max-width:680px){.app{padding:8px}.top{height:auto;min-height:52px}.nav{margin:10px 0 14px}.nav button{padding:9px 10px}.card{padding:14px}.grid-setup,.playgrid,.settingsgrid{grid-template-columns:1fr}.scorecard{min-height:275px}.boardcard{grid-column:auto}.board{width:min(100%,320px)}.scorebig{font-size:68px}.fieldgrid{gap:8px}.statsgrid{grid-template-columns:repeat(2,1fr)}.page-title{font-size:29px}}
+
+ 
+.app{max-width:1380px;padding:10px 16px 16px}.top{height:64px}.nav{margin:12px 0 16px}.page-title{font-size:34px}.lead{margin:4px 0 14px}.card{padding:18px;border-radius:20px}.card h2{font-size:21px}.grid-setup{gap:16px}.scorecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}.scorecard{min-height:340px;padding:15px}.scorehead{font-size:18px}.scorebig{font-size:clamp(54px,6vw,82px)}.dartbox{height:48px}.boardcard{padding:15px}.board{width:min(100%,410px);margin:12px auto}.board svg{width:100%;height:100%;display:block}.ring-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.ring-controls button,.dart-action button{border:1px solid var(--line);border-radius:11px;background:#f5f6fa;color:var(--ink);font-weight:850;padding:10px 6px}.ring-controls button.selected{background:var(--purple);color:white;border-color:var(--purple)}.dart-action{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.dart-action button{flex:1}.small{color:var(--muted);font-size:12px;margin-top:9px}.setup-player{padding:9px 0}.avatar{width:42px;height:42px;border-radius:14px}.setup-player input{font-size:16px}.playgrid{grid-template-columns:minmax(0,1fr) minmax(340px,1.05fr);gap:13px}.scorecards .scorecard{min-height:300px}.boardtop{font-size:13px}
+body.dark .setup-player input{background:transparent!important;color:#f4f5fa!important;-webkit-text-fill-color:#f4f5fa!important}
+body.dark .ring-controls button,body.dark .dart-action button{background:#24283a;color:#f4f5fa;border-color:#393f53}body.dark .ring-controls button.selected{background:var(--purple);color:white}
+@media(max-width:900px){.playgrid{grid-template-columns:1fr}.scorecards{grid-template-columns:repeat(2,minmax(0,1fr))}.scorecard{min-height:260px}}
+@media(max-width:520px){.app{padding:8px}.scorecards{grid-template-columns:1fr 1fr}.scorecard{padding:10px;min-height:225px}.scorebig{font-size:48px}.dartbox{height:38px}.board{width:min(100%,340px)}.card{padding:13px}.ring-controls button,.dart-action button{font-size:12px}}
+.celebrate-180 .celebrate-title{animation:dart180Pulse .55s ease-in-out infinite alternate}.celebrate-180:before,.celebrate-180:after{content:"✦  ✦  ✦  ✦  ✦";position:absolute;inset:12% 0 auto;text-align:center;color:#c7ff43;font-size:clamp(24px,5vw,54px);letter-spacing:16px;animation:sparkle180 .8s ease-in-out infinite alternate}.celebrate-180:after{inset:auto 0 12%;transform:rotate(180deg)}@keyframes dart180Pulse{from{transform:scale(.94);filter:drop-shadow(0 0 4px #c7ff43)}to{transform:scale(1.08);filter:drop-shadow(0 0 25px #c7ff43)}}@keyframes sparkle180{from{opacity:.25;letter-spacing:8px}to{opacity:1;letter-spacing:22px}}
+.setup-player .remove-player{padding:7px 11px;color:#c94c27;font-size:18px;line-height:1}
+
+/* DARTZONE upgrades: checkout assistant, pro stats and achievements */
+.checkout-assistant{margin-top:16px;padding:15px 16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,#f8f7ff,#f3f8ff)}
+.checkout-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;margin-bottom:8px}
+.checkout-score{font-size:12px;color:var(--muted);font-weight:750}
+.checkout-routes{display:flex;gap:8px;flex-wrap:wrap}
+.checkout-route{border:1px solid #dcd8ff;background:#fff;color:#30266f;border-radius:12px;padding:9px 12px;font-weight:900;letter-spacing:.3px}
+.checkout-route small{display:block;color:#77718f;font-size:10px;font-weight:750;margin-top:3px;letter-spacing:0}
+.checkout-empty{font-size:13px;color:var(--muted);padding:5px 0}
+.pro-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pro-stat{background:#f6f7fb;border:1px solid var(--line);border-radius:14px;padding:13px}
+.pro-stat strong{display:block;font-size:23px;font-weight:950}
+.pro-stat span{font-size:11px;color:var(--muted);font-weight:750}
+.achievement-wrap{margin-top:18px}
+.achievement-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.achievement{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.achievement.locked{opacity:.48;filter:grayscale(.7)}
+.achievement-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff3ce;display:grid;place-items:center;font-size:22px}
+.achievement strong{display:block;font-size:13px}
+.achievement small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.celebrate-180{isolation:isolate}
+.celebrate-180:before{content:"";position:absolute;inset:8%;border:3px solid #c7ff43;border-radius:50%;box-shadow:0 0 35px #c7ff4388,inset 0 0 35px #c7ff4355;animation:zone180 .8s ease-out infinite alternate;pointer-events:none}
+.celebrate-180 .celebrate-title{position:relative;z-index:2;animation:dart180Pulse .42s ease-in-out infinite alternate}
+.celebrate-180 .celebrate-sub{position:relative;z-index:2;text-shadow:0 0 18px #c7ff43aa}
+@keyframes zone180{from{transform:scale(.88) rotate(-8deg);opacity:.25}to{transform:scale(1.08) rotate(8deg);opacity:.9}}
+@media(max-width:700px){.pro-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.checkout-assistant{padding:12px}.checkout-route{flex:1;min-width:100px}}
+
+
+.bot-average-inline{max-width:92px!important;min-width:76px;padding:8px 7px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-weight:800}
+.stats-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats-reset-btn{border:1px solid #efb6b6;background:#fff3f3;color:#a52a2a;border-radius:10px;padding:9px 12px;font-weight:850;cursor:pointer}
+@media(max-width:600px){.bot-average-inline{max-width:78px!important;min-width:70px}.stats-reset-btn{font-size:12px}}
+
+
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.mini-card{appearance:none;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-height:220px;box-shadow:var(--shadow);transition:.18s}.mini-card:hover{transform:translateY(-3px);border-color:#aaa1ff}.mini-emoji{font-size:38px}.mini-card strong{font-size:22px}.mini-card small{font-size:14px;line-height:1.5;color:var(--muted)}.mini-cta{font-weight:850;color:var(--purple);margin-top:auto}.mini-play{margin-top:20px}.mini-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.mini-head h2{font-size:28px;margin:4px 0}.mini-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--purple)}.mini-status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.mini-status>div{background:#f4f5fa;border:1px solid var(--line);border-radius:14px;padding:13px}.mini-status small{display:block;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px}.mini-status strong{display:block;font-size:23px;margin-top:5px}.mini-target{display:grid;place-items:center;margin:15px auto;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0 23%,#17243b 24% 29%,#baff32 30% 54%,#17243b 55% 60%,#55a9ff 61%);color:#17243b;font-size:54px;font-weight:1000;box-shadow:0 12px 25px #10182720}.mini-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.mini-controls label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;font-weight:800}.mini-controls select{padding:12px;border:1px solid var(--line);border-radius:12px;background:#f5f6fb;color:var(--ink);min-width:110px}.mini-actions{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}@media(max-width:680px){.mini-grid{grid-template-columns:1fr}.mini-card{min-height:170px}.mini-head{flex-direction:column}.mini-status strong{font-size:18px}.mini-target{width:125px;height:125px}}
+
+
+/* Mobile/tablet layout: no spoken caller controls and an app-like fullscreen mode */
+@media(max-width:900px){
+  .field:has(#caller){display:none!important}
+  .top-actions .optional{display:inline-flex!important}
+}
+body.mobile-fullscreen{overflow:hidden}
+body.mobile-fullscreen .app{position:fixed;inset:0;z-index:9999;max-width:none;width:100%;height:100dvh;overflow:auto;padding:10px 14px;background:var(--bg)}
+body.mobile-fullscreen .top{padding-top:env(safe-area-inset-top)}
+body.mobile-fullscreen .top-actions .optional{display:inline-flex!important}
+body.mobile-fullscreen .nav{max-height:calc(100dvh - 90px);overflow:auto}
+
+/* DARTZONE LIGA */
+.league-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:18px 0}
+.league-rank{background:linear-gradient(135deg,#171b2a,#30245f);color:#fff;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.league-rank:after{content:"🏆";position:absolute;right:24px;top:15px;font-size:86px;opacity:.16}
+.league-kicker{font-size:12px;letter-spacing:2px;font-weight:900;color:#c8ff36}
+.league-number{font-size:clamp(48px,8vw,82px);font-weight:1000;line-height:1;margin:10px 0}
+.league-progress{height:13px;border-radius:20px;background:#ffffff26;overflow:hidden;margin:17px 0 9px}
+.league-progress>span{display:block;height:100%;background:#c8ff36;border-radius:20px;transition:width .25s}
+.league-checkpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.league-checkpoint{padding:10px 7px;border:1px solid var(--line);border-radius:13px;text-align:center;font-size:12px;font-weight:850;background:var(--card)}
+.league-checkpoint.done{background:#eaffbd;border-color:#a9df44;color:#24320c}
+.league-info{display:grid;gap:12px}
+.league-stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px}
+.league-stat strong{font-size:25px;display:block}
+.league-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.league-note{font-size:13px;line-height:1.55;color:var(--muted)}
+@media(max-width:720px){.league-hero{grid-template-columns:1fr}}
+
+/* DARTZONE CHARACTER STUDIO — original visual direction inspired by modern darts-game avatars */
+.character-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:18px 0 22px}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:950;color:#8d82ff;margin-bottom:8px}.character-level-chip{background:#211f38;color:#d9d4ff;border:1px solid #49416e;border-radius:30px;padding:11px 16px;font-size:11px;font-weight:950;letter-spacing:1px;white-space:nowrap}
+.character-workspace{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr);gap:18px;align-items:stretch}.character-preview-panel{background:#11131d;border:1px solid #292c3c;border-radius:25px;padding:16px;box-shadow:0 18px 48px #10132318;min-width:0}.preview-topline,.preview-footer{display:flex;align-items:center;justify-content:space-between;color:#9298ad;font-size:10px;font-weight:950;letter-spacing:1.5px;padding:4px 5px 12px}.live-dot{color:#c8ff36}.avatar-stage{background:radial-gradient(ellipse at 50% 33%,#45436e 0%,#25263e 38%,#171a2a 76%,#11131d 100%);color:#fff;border-radius:19px;min-height:450px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 12px 20px}.avatar-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff08 48%,transparent 70%);pointer-events:none}.stage-light{position:absolute;width:270px;height:340px;top:-85px;border-radius:50%;background:#a69aff20;filter:blur(35px)}.stage-floor{position:absolute;bottom:72px;width:82%;height:34px;border-radius:50%;background:#090b14;box-shadow:0 0 0 1px #ffffff12,0 0 35px #8b7dff30}.dz-person{position:relative;z-index:2;width:min(100%,290px);height:350px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 15px #0008);margin-bottom:38px}.dz-person svg{width:100%;height:100%;overflow:visible}.avatar-caption{position:absolute;z-index:3;bottom:17px;text-align:center;width:100%;display:flex;flex-direction:column;gap:4px}.avatar-caption strong{font-size:22px;letter-spacing:-.4px;color:#fff}.avatar-caption small{font-size:9px;letter-spacing:2px;color:#a8acc4;font-weight:900}.preview-footer{padding:12px 5px 2px;font-size:9px;letter-spacing:.7px}
+.character-editor-card{padding:25px}.editor-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.editor-title-row h2{font-size:25px;margin:0 0 4px}.editor-title-row p{margin:0}.editor-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#786aff,#4032c7);color:white;font-weight:1000;font-style:italic;box-shadow:0 8px 20px #5947f533}.editor-section-label{font-size:10px;letter-spacing:1.8px;font-weight:950;color:var(--muted);padding:13px 0 9px;border-top:1px solid var(--line);margin-top:5px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.editor-grid .field select,.editor-grid .field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.profile-stat{padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.profile-stat strong{display:block;font-size:23px}.profile-stat small{color:var(--muted);font-weight:750}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}.shop-item{border:1px solid var(--line);border-radius:18px;padding:15px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-width:0}.shop-art{height:112px;border-radius:14px;background:linear-gradient(145deg,#222a42,#5947f5);display:grid;place-items:center;font-size:53px}.shop-item strong{font-size:15px}.shop-item small{color:var(--muted)}.shop-item .btn{width:100%;margin-top:auto}.coin-pill{display:inline-flex;align-items:center;gap:7px;background:#fff4d8;color:#805500;border:1px solid #f0d48b;padding:9px 14px;border-radius:30px;font-weight:950}
+.task-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.task-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}.task-card strong{display:block;margin-bottom:5px}.task-card small{color:var(--muted)}.task-card .btn{margin-top:12px;width:100%}.task-progress{height:8px;background:var(--purple2);border-radius:9px;overflow:hidden;margin-top:10px}.task-progress span{display:block;height:100%;background:var(--purple)}
+.match-avatar-mini{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:12px}.match-avatar-mini .dz-person{transform:scale(.32);transform-origin:center top;width:50px;height:76px;margin-right:-25px;margin-bottom:-2px;filter:none}.match-avatar-mini .dz-person svg{width:100%;height:100%}
+@media(max-width:850px){.character-workspace{grid-template-columns:1fr}.avatar-stage{min-height:410px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-list{grid-template-columns:1fr}}
+@media(max-width:520px){.character-heading{align-items:flex-start;flex-direction:column}.editor-grid{grid-template-columns:1fr}.shop-grid{grid-template-columns:1fr 1fr}.profile-stats{grid-template-columns:1fr 1fr}.shop-item{padding:10px}.shop-art{height:90px}.avatar-stage{min-height:370px}.character-editor-card{padding:17px}}
+</style><style>
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}.dash-stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.dash-stat span{display:block;color:var(--muted);font-size:12px;font-weight:800}.dash-stat strong{display:block;font-size:30px;font-weight:950;margin-top:5px}.dashboard-lower{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dash-head h2{margin:0}.quick-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.training-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.training-card{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:9px;min-height:180px;box-shadow:var(--shadow)}.training-card>span{font-size:32px}.training-card strong{font-size:20px}.training-card small{color:var(--muted);font-size:13px;line-height:1.5}.training-card:hover{border-color:var(--purple);transform:translateY(-2px)}.training-play{margin-top:18px}.training-target{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;margin:24px auto;background:radial-gradient(circle,#fff 0 23%,#17243b 24% 29%,#baff32 30% 54%,#17243b 55% 60%,#55a9ff 61%);font-size:48px;font-weight:1000;color:#17243b;box-shadow:0 12px 25px #10182720}.training-play .mini-actions{justify-content:center}.training-play #trainingFeedback{text-align:center}.mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}.training-modes{grid-template-columns:1fr 1fr}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-modes,.mini-grid{grid-template-columns:1fr}.dash-head{align-items:flex-start;flex-direction:column}.training-target{width:130px;height:130px;font-size:38px}}
+</style>
+
+<style>
+.header-left{display:flex;align-items:center;gap:14px;min-width:0}
+.menu-toggle{width:46px;height:46px;flex:0 0 46px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;box-shadow:var(--shadow);z-index:1210}
+.menu-toggle span{display:block;width:19px;height:2px;background:var(--ink);border-radius:3px;transition:transform .2s,opacity .2s}
+.menu-toggle.open span:first-child{transform:translateY(7px) rotate(45deg)}.menu-toggle.open span:nth-child(2){opacity:0}.menu-toggle.open span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav-scrim{position:fixed;inset:0;background:#10182755;z-index:1190;opacity:0;visibility:hidden;transition:opacity .2s}
+.nav-scrim.open{opacity:1;visibility:visible}
+.nav{display:none;position:fixed;z-index:1200;top:82px;left:max(14px,calc((100vw - 1460px)/2 + 18px));width:min(310px,calc(100vw - 28px));max-height:calc(100vh - 100px);overflow:auto;margin:0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 65px #10182730;gap:5px;flex-direction:column;flex-wrap:nowrap}
+.nav.open{display:flex}.nav-heading{padding:9px 13px 12px;color:var(--muted);font-size:11px;font-weight:950;letter-spacing:2px}
+.nav button{width:100%;text-align:left;padding:13px 15px;border-radius:13px;font-size:14px;color:var(--ink);background:transparent;border:0;font-weight:800}
+.nav button:hover{background:var(--purple2);color:var(--purple)}.nav button.active{background:#171b2a;color:#fff;box-shadow:0 7px 16px #11182716}
+.nav-divider{height:1px;background:var(--line);margin:7px 4px}.nav .dashboard-nav{color:var(--purple);background:var(--purple2)}
+@media(max-width:600px){.top{gap:8px}.header-left{gap:9px}.menu-toggle{width:42px;height:42px;flex-basis:42px}.nav{top:72px;left:10px}}
+</style>
+<style>body:has(#theme option[value=dark]:checked) .checkout-assistant,body:has(#theme option[value=dark]:checked) .checkout-route,body:has(#theme option[value=dark]:checked) .checkout-empty,html:has(body [data-theme=dark]) .checkout-assistant,body.dark .checkout-assistant{background:#171c29!important;color:#eef1ff!important;border-color:#343b52!important}</style></head>
+<body><div class="app">
+<header class="top"><div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false" title="Menü öffnen"><span></span><span></span><span></span></button><div class="brand"><div class="logo">🎯</div><div><div class="brandname">DART<span>ZONE</span></div><div class="slogan">YOUR GAME. YOUR ZONE.</div></div></div></div><div class="top-actions"><button class="btn dark optional" id="full">⛶ <span data-i="fullscreen">Vollbild</span></button><button class="btn" id="sound">🔊</button><button class="btn" id="quickNew">＋ <span data-i="newGame">Neues Spiel</span></button></div></header>
+<div class="nav-scrim" id="navScrim"></div><nav class="nav" id="mainNav" aria-label="Hauptnavigation"><div class="nav-heading">DARTZONE MENÜ</div><button class="active" data-page="setup" data-i="newGame">🎯 Neues Spiel</button><button data-page="play" data-i="play">▶ Spiel</button><button data-page="league">🏆 Liga</button><button data-page="character">👤 Mein Charakter</button><button data-page="shop">🛍️ Shop</button><button data-page="profile">📊 Profil</button><button data-page="statistics" data-i="statistics">📊 Statistiken</button><button data-page="achievements" data-i="achievements">🏅 Erfolge</button><button data-page="minigames">🎮 Minispiele</button><button data-page="training">🎯 Training</button><div class="nav-divider"></div><button data-page="dashboard">🏠 Dashboard</button><button data-page="settings" data-i="settings">⚙️ Einstellungen</button></nav>
+<section class="page" id="dashboard"><h1 class="page-title">Dein Dashboard</h1><p class="lead">Dein DARTZONE-Überblick auf einen Blick.</p><div class="dashboard-grid" id="dashboardStats"></div><div class="dashboard-lower"><div class="card"><div class="dash-head"><h2>📈 Letzte Aufnahmen</h2><button class="btn" onclick="go('statistics')">Alle Statistiken</button></div><div id="dashboardRecent" class="history"></div></div><div class="card"><h2>⚡ Schnellstart</h2><p class="muted">Direkt zu deinem nächsten Ziel.</p><div class="quick-actions"><button class="btn primary" onclick="go('setup')">Neues Match starten</button><button class="btn" onclick="go('training')">Training öffnen</button><button class="btn" onclick="go('minigames')">Minispiele spielen</button></div></div></div></section>
+<section class="page active" id="setup"><h1 class="page-title" data-i="newGame">Neues Spiel</h1><p class="lead" data-i="setupLead">Stelle dein Match zusammen und wirf los.</p>
+<div class="camera"><span>▣ &nbsp;<span data-i="camera">Mit Kamera zählen</span> <span class="beta">Beta</span></span><button class="toggle" id="cameraToggle" aria-label="camera"></button></div>
+<div class="grid-setup" style="margin-top:24px"><div class="card"><h2 data-i="players">Spieler</h2><div class="muted" data-i="twoPlayers">2 von 2 spielen mit</div><div class="startrow"><button class="btn" id="botMode">🤖 <span data-i="dartBot">Darts-Bot</span></button><button class="btn" id="addPlayer">＋ <span data-i="player">Spieler</span></button></div><div class="players-list" id="setupPlayers"><div class="setup-player"><div class="avatar">S1</div><input value="Spieler 1" maxlength="18"><button class="btn remove-player" type="button" aria-label="Spieler 1 entfernen">×</button></div><div class="setup-player"><div class="avatar">S2</div><input value="Spieler 2" maxlength="18"><button class="btn remove-player" type="button" aria-label="Spieler 2 entfernen">×</button></div></div></div>
+<div class="card"><h2 data-i="rules">Spielregeln</h2><div class="muted" data-i="startingPoints">Startpunkte</div><div class="seg" id="starts" style="margin-top:14px"><button>101</button><button>301</button><button class="selected">501</button><button>701</button><button>1001</button><button data-i="free">Frei</button></div>
+<div class="fieldgrid"><div class="field"><label data-i="checkin">Check-in</label><div class="seg" id="checkin"><button class="selected" data-v="single">Single</button><button data-v="double">Double</button></div></div><div class="field"><label data-i="checkout">Checkout</label><div class="seg" id="checkout"><button data-v="single">Single</button><button class="selected" data-v="double">Double</button><button data-v="master">Master</button></div></div><div class="field"><label data-i="matchLength">Spiellänge</label><div class="seg" id="length"><button class="selected" data-v="first">First to</button><button data-v="best">Best of</button></div></div><div class="field"><label data-i="sets">Sets</label><div class="seg"><button id="setsMinus">−</button><button id="setsValue" style="background:transparent;color:var(--ink)">3</button><button id="setsPlus">＋</button></div></div><div class="field"><label data-i="legsPerSet">Legs pro Set</label><div class="seg"><button id="legsMinus">−</button><button id="legsValue" style="background:transparent;color:var(--ink)">3</button><button id="legsPlus">＋</button></div></div></div><p class="rules" data-i="rulesHint">Das Match gewinnt, wer zuerst 3 Sets gewinnt. Ein Set gewinnt, wer zuerst 3 Legs gewinnt.</p><div class="startrow"><button class="btn primary" id="startGame">▶ <span data-i="start">Spiel starten</span></button></div></div></div>
+<div class="optionsbar">▸ &nbsp;<span data-i="moreOptions">Weitere Optionen</span> · <span data-i="random">Zufall</span></div></section>
+
+<section class="page" id="league">
+<h1 class="page-title">🏆 DARTZONE Liga</h1><p class="lead">Division Rivals · Kämpfe dich von Liga 10 bis Liga 1 nach oben.</p>
+<div class="league-hero">
+<div class="league-rank"><div class="league-kicker">DEINE AKTUELLE DIVISION</div><div class="league-number" id="leagueDivision">LIGA 10</div><div id="leagueStatus">Dein Weg nach oben beginnt hier.</div><div class="league-progress"><span id="leagueBar" style="width:0%"></span></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:850"><span id="leaguePoints">0 / 12 Punkte</span><span id="leagueNext">Nächster Checkpoint: 4</span></div><div class="league-checkpoints" id="leagueCheckpoints"></div></div>
+<div class="league-info"><div class="league-stat"><span class="muted">Gespielte Ligaspiele</span><strong id="leaguePlayed">0</strong></div><div class="league-stat"><span class="muted">Siege</span><strong id="leagueWins">0</strong></div><div class="league-stat"><span class="muted">Niederlagen</span><strong id="leagueLosses">0</strong></div><div class="league-stat"><span class="muted">Aufstiege</span><strong id="leaguePromotions">0</strong></div></div>
+</div>
+<div class="card"><h2>⚔️ Dein nächstes Ligaspiel</h2><p class="muted">501 · Double Out · Best of 1 Leg</p><p class="league-note">Dein Gegner wird für jedes Spiel neu ausgelost. Sein Average bleibt geheim und schwankt auch innerhalb derselben Liga. Höhere Ligen bringen im Schnitt stärkere Gegner – aber kein Spiel ist vorher entschieden.</p><div class="league-actions"><button class="btn primary" id="leaguePlay">▶ Ligaspiel starten</button><button class="btn" id="leagueReset">Fortschritt zurücksetzen</button></div><p class="league-note" id="leagueLastResult">Gewinn: +3 Punkte · Niederlage: −1 Punkt. Erreichte Checkpoints schützen deinen Fortschritt vor einem Rückfall.</p></div>
+</section>
+<section class="page" id="character">
+<div class="character-heading"><div><div class="eyebrow">DARTZONE · PLAYER CREATOR</div><h1 class="page-title">Dein Spieler. Dein Auftritt.</h1><p class="lead">Gestalte deinen eigenen Dart-Profi und zeig deinen Style in jeder Liga.</p></div><div class="character-level-chip" id="avatarLevelPreview">LEVEL 1 · ROOKIE</div></div>
+<div class="character-workspace">
+<div class="character-preview-panel"><div class="preview-topline"><span>SPIELER-VORSCHAU</span><span class="live-dot">● LIVE</span></div><div class="avatar-stage"><div class="stage-light"></div><div class="stage-floor"></div><div id="characterAvatar" class="dz-person"></div><div class="avatar-caption"><strong id="avatarNamePreview">Dein Spieler</strong><small>PRO DARTS PLAYER</small></div></div><div class="preview-footer"><span>✦ Dein individueller Look</span><span>Änderungen live</span></div></div>
+<div class="card character-editor-card"><div class="editor-title-row"><div><div class="eyebrow">CHARAKTER ANPASSEN</div><h2>Spieler-Editor</h2><p class="muted">Passe Aussehen und Match-Outfit an.</p></div><span class="editor-mark">DZ</span></div><div class="editor-section-label">IDENTITÄT</div><div class="editor-grid">
+<div class="field"><label>Spielername</label><input id="charName" maxlength="18" placeholder="Dein Name"></div>
+<div class="field"><label>Hautton</label><select id="charSkin"><option value="#f2c7a5">Hell</option><option value="#d99b72">Mittel</option><option value="#a96e4f">Dunkel</option><option value="#70452f">Sehr dunkel</option></select></div>
+<div class="field"><label>Frisur</label><select id="charHair"><option value="classic">Klassisch</option><option value="short">Kurz</option><option value="spiky">Stachelig</option><option value="none">Ohne Haare</option></select></div>
+<div class="field"><label>Haarfarbe</label><select id="charHairColor"><option value="#27202a">Schwarz</option><option value="#704323">Braun</option><option value="#d7b45a">Blond</option><option value="#b8c2d1">Silber</option><option value="#b83e55">Rot</option></select></div>
+</div><div class="editor-section-label">MATCH-OUTFIT</div><div class="editor-grid">
+<div class="field"><label>Trikot</label><select id="charJersey"><option value="#5947f5">DARTZONE Lila</option></select></div>
+<div class="field"><label>Hose</label><select id="charPants"><option value="#252b3b">Schwarz</option></select></div>
+<div class="field"><label>Schuhe</label><select id="charShoes"><option value="#ffffff">Weiß</option></select></div>
+<div class="field"><label>Accessoire</label><select id="charAccessory"><option value="none">Keins</option><option value="🧢">Cap</option><option value="🎧">Kopfhörer</option><option value="😎">Sonnenbrille</option><option value="👑">Krone</option></select></div>
+</div><div class="editor-actions"><button class="btn primary" id="saveCharacter">✓ Look übernehmen</button><button class="btn" onclick="go('shop')">🛍️ Outfit-Shop</button></div><p class="league-note">Freigeschaltete Shop-Items kannst du hier ausrüsten. Dein Look wird automatisch gespeichert.</p></div>
+</div></section>
+<section class="page" id="shop"><h1 class="page-title">🛍️ DARTZONE Shop</h1><p class="lead">Verdiene Münzen in der Liga und gestalte deinen Spieler mit exklusiven Outfits.</p>
+<div class="card"><div class="dash-head"><div><h2>Dein Münzkonto</h2><p class="muted">Münzen gibt es für Ligaspiele, Siege, Checkpoints und Aufstiege.</p></div><div class="coin-pill" id="shopCoins">🪙 0 Münzen</div></div><div class="shop-grid" id="shopGrid"></div></div>
+</section>
+<section class="page" id="profile"><h1 class="page-title">📊 Spielerprofil</h1><p class="lead">Dein Fortschritt, deine Erfolge und deine täglichen Herausforderungen.</p>
+<div class="avatar-layout"><div class="card"><div class="dash-head"><h2 id="profileName">Dein Spieler</h2><div class="coin-pill" id="profileCoins">🪙 0</div></div><div id="profileAvatar" style="display:flex;justify-content:center;padding:15px"></div><div class="profile-stats"><div class="profile-stat"><strong id="profileLevel">1</strong><small>Level</small></div><div class="profile-stat"><strong id="profileXP">0</strong><small>EP</small></div><div class="profile-stat"><strong id="profileItems">0</strong><small>Outfits</small></div></div><div class="league-note" id="profileRank" style="margin-top:14px">Liga 10 · Rookie</div></div>
+<div class="card"><h2>📅 Tägliche Herausforderungen</h2><p class="muted">Erledige Aufgaben in der Liga und sichere dir zusätzliche Münzen.</p><div class="task-list" id="dailyTasks"></div><p class="league-note">Die Aufgaben erneuern sich täglich. Dein Liga- und Charakterfortschritt bleibt gespeichert.</p></div></div>
+<div class="card" style="margin-top:18px"><div class="dash-head"><div><h2>🎟️ DARTZONE Saisonpass</h2><p class="muted">Sammle EP in Ligaspielen und schalte Saison-Meilensteine frei.</p></div><strong id="seasonLevel">Stufe 1 / 5</strong></div><div class="league-progress" style="background:var(--purple2)"><span id="seasonBar" style="width:0%"></span></div><div class="league-checkpoints" id="seasonRewards"></div></div>
+<div class="card" style="margin-top:18px"><h2>🏆 Trophäenschrank</h2><p class="muted">Deine persönlichen Meilensteine in DARTZONE.</p><div class="shop-grid" id="trophyShelf"></div></div>
+</section>
+<section class="page" id="play"><div class="card playtop"><div><h2 id="matchTitle">501 · Double Out</h2><div class="muted" id="matchSub">First to 3 Sets · Set 1 · Leg 1</div></div><div class="top-actions"><button class="btn" id="playFull">⛶</button><button class="btn" id="playSound">🔊</button><button class="btn" id="endMatch" data-i="endMatch">× Match beenden</button></div></div>
+<div class="playgrid"><div class="scorecards" id="scoreCards"></div>
+<div class="card boardcard"><div class="match-avatar-mini" id="matchAvatar"></div><div class="boardtop"><span id="boardTurn">Luka ist am Wurf</span><span id="dartCount">Wurf 1 / 3</span></div><div class="board" id="board" aria-label="Dartboard"></div><div class="board-note" data-i="boardNote">Tippe auf ein Feld der Dartscheibe · Ring-Modus unten wählen</div>
+<div class="checkout-assistant" id="checkoutAssistant">
+ <div class="checkout-head"><span>🎯 Checkout-Assistent</span><span class="checkout-score" id="checkoutScore">Rest: 501</span></div>
+ <div class="checkout-routes" id="checkoutRoutes"><div class="checkout-empty">Starte ein Spiel, um Checkout-Wege zu sehen.</div></div>
+</div>
+<div class="ring-controls" aria-label="Trefferzonen"><span class="small">Single · Double · Triple · Bull – direkt auf dem Board auswählen</span></div>
+<div class="dart-action"><button class="btn" id="miss" data-i="miss">MISS · 0</button><button class="btn" id="undo" data-i="undo">↶ Rückgängig</button><button class="btn" id="nextTurn" data-i="nextTurn">Spieler wechseln</button></div>
+<div class="small" id="lastHit">Pfeil 1 von 3 · Feld auswählen</div></div></div><div class="history" id="history"></div></section>
+<section class="page" id="statistics"><h1 class="page-title" data-i="statistics">Statistiken</h1><p class="lead" data-i="statsLead">Deine Leistungen im Überblick – mit Erklärungen zu jedem Wert.</p><div class="card"><div class="stats-heading-row><h2 data-i="matchStats">Match-Statistiken</h2><button class="stats-reset-btn" id="resetStats" type="button">↻ Statistiken zurücksetzen</button></div><div class="stats-guide">
+<div class="stats-guide-title">📖 Was bedeuten die Statistiken?</div>
+<div class="stats-guide-grid">
+<div><strong>3-Dart-Average</strong><span>Durchschnittliche Punktzahl pro Aufnahme mit drei Darts. Je höher, desto konstanter punktest du.</span></div>
+<div><strong>First 9 Average</strong><span>Durchschnitt deiner ersten neun geworfenen Darts eines Spiels.</span></div>
+<div><strong>100+ / 140+ / 180</strong><span>Anzahl deiner Aufnahmen mit mindestens 100 bzw. 140 Punkten oder genau 180 Punkten.</span></div>
+<div><strong>Checkout-Quote</strong><span>Anteil der Checkout-Versuche, die du erfolgreich beendet hast.</span></div>
+<div><strong>Höchstes Finish</strong><span>Die höchste Punktzahl, mit der du ein Leg direkt ausgemacht hast.</span></div>
+<div><strong>Geworfene Punkte</strong><span>Alle in den erfassten Aufnahmen erzielten Punkte zusammen.</span></div>
+<div><strong>Checkouts getroffen / versucht</strong><span>Zeigt, wie oft du ein Finish getroffen hast, im Verhältnis zu deinen Versuchen.</span></div>
+<div><strong>Gewonnene Legs</strong><span>Anzahl der Legs, die du im erfassten Match gewonnen hast.</span></div>
+</div></div>
+<div class="statsgrid" id="statsGrid"></div>
+<div class="pro-stats-grid" id="proStatsGrid"></div>
+</div></section>
+<section class="page" id="achievements"><h1 class="page-title" data-i="achievements">🏅 Erfolge</h1><p class="lead">Hier siehst du alle Auszeichnungen, die du in DARTZONE sammeln kannst. Noch gesperrte Erfolge bleiben sichtbar.</p><div class="card"><div class="achievement-wrap"><h2 style="font-size:22px;margin-top:0">🏅 Erfolge &amp; Auszeichnungen</h2><div class="achievement-list" id="achievementList"><div class="muted">Starte ein Spiel, um deine Erfolge zu sehen.</div></div></div></div></section>
+<section class="page" id="minigames"><h1 class="page-title">🎮 Minispiele</h1><p class="lead">Kurze Darts-Challenges für Training und Spaß – unabhängig vom normalen Match.</p>
+<div class="mini-grid">
+ <button class="mini-card" data-mini="clock"><span class="mini-emoji">🕒</span><strong>Around the Clock</strong><small>Triff die Zahlen 1 bis 20 und zum Schluss das Bull.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="bob"><span class="mini-emoji">🎯</span><strong>Bob's 27</strong><small>Starte mit 27 Punkten und triff die Doppel von 1 bis 20 sowie Bull.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="high"><span class="mini-emoji">🔥</span><strong>High Score</strong><small>10 Runden · 30 Darts. Sammle so viele Punkte wie möglich.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="cricket"><span class="mini-emoji">🏏</span><strong>Cricket</strong><small>Schließe 20 bis 15 und Bull mit jeweils drei Treffern.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="shanghai"><span class="mini-emoji">🌆</span><strong>Shanghai</strong><small>Sieben Runden – triff Single, Double und Triple derselben Zahl.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="killer"><span class="mini-emoji">💀</span><strong>Killer-Training</strong><small>Triff die vorgegebenen Doppel. Drei Fehler und die Challenge endet.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="fox"><span class="mini-emoji">🦊</span><strong>Fuchsjagd</strong><small>Hund gegen Fuchs · Eine Jagd rund um die Scheibe.</small><span class="mini-cta">Spiel starten →</span></button>
+ <button class="mini-card" data-mini="halve"><span class="mini-emoji">➗</span><strong>Halve-It</strong><small>Sieben Ziele. Bei einem Fehlwurf wird dein Punktestand halbiert.</small><span class="mini-cta">Spiel starten →</span></button>
+</div>
+<div class="card hidden" id="foxPlay"><div class="mini-head"><div><div class="mini-kicker">DARTZONE · HUND GEGEN FUCHS</div><h2>🦊 Fuchsjagd</h2></div><button class="btn" id="foxBack">← Minispiele</button></div><div class="mini-status"><div><small>🐶 HUND</small><strong id="foxDog"></strong></div><div><small>VORSPRUNG</small><strong id="foxGap"></strong></div><div><small>🦊 FUCHS</small><strong id="foxFox"></strong></div></div><div id="foxTurn" class="mini-target" style="font-size:2rem"></div><p id="foxText" style="text-align:center"></p><div id="foxDots" style="text-align:center;font-size:1.6rem"></div><svg id="foxBoard" viewBox="0 0 360 360" style="width:min(100%,360px);display:block;margin:auto;touch-action:manipulation"></svg><p style="text-align:center">Tippe auf das getroffene Feld – jeder Ring zählt. Außerhalb = MISS.</p><div class="mini-controls"><label>Startfeld<select id="foxStart"></select></label><button class="btn" id="foxMiss">Daneben (MISS)</button><button class="btn" id="foxUndo">↶ Rückgängig</button></div><div class="mini-actions"><button class="btn" id="foxRestart">↻ Neu starten</button><button class="btn primary" id="foxSwap" disabled>Rollentausch</button></div><p id="foxResult" style="text-align:center;font-weight:bold" aria-live="polite"></p></div>
+<div class="card mini-play hidden" id="miniPlay"><div class="mini-head"><div><div class="mini-kicker">DARTZONE CHALLENGE</div><h2 id="miniTitle">Around the Clock</h2><p class="muted" id="miniInstructions"></p></div><button class="btn" id="miniBack">← Minispiele</button></div>
+<div class="mini-status"><div><small>FORTSCHRITT</small><strong id="miniProgress">1 / 21</strong></div><div><small>PUNKTE</small><strong id="miniScore">0</strong></div><div><small>LETZTER TREFFER</small><strong id="miniLast">–</strong></div></div>
+<div class="mini-target" id="miniTarget">1</div><div class="mini-controls"><label>Zahl<select id="miniNumber"></select></label><label>Ring<select id="miniRing"><option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option></select></label><button class="btn primary" id="miniHit">Treffer eintragen</button><button class="btn" id="miniMiss">Daneben (MISS)</button></div>
+<div class="mini-actions"><button class="btn" id="miniRestart">↻ Neu starten</button><span class="muted" id="miniHint">Wähle deinen Treffer.</span></div></div>
+</section>
+<section class="page" id="training"><h1 class="page-title">🎯 Trainingszentrum</h1><p class="lead">Trainiere gezielt deine Doppel, Triple und Checkouts.</p><div class="training-modes"><button class="training-card" data-training="doubles"><span>🎯</span><strong>Doppeltraining</strong><small>Alle Doppel von D1 bis D20 und Bull trainieren.</small></button><button class="training-card" data-training="triples"><span>⚡</span><strong>Tripletraining</strong><small>Arbeite dich durch T1 bis T20.</small></button><button class="training-card" data-training="checkout"><span>🏆</span><strong>Checkouttraining</strong><small>Übe zufällige Finish-Zahlen zwischen 2 und 170.</small></button></div><div class="card training-play hidden" id="trainingPlay"><div class="mini-head"><div><div class="mini-kicker">DARTZONE TRAINING</div><h2 id="trainingTitle">Doppeltraining</h2><p class="muted" id="trainingDescription">Triff das angezeigte Ziel.</p></div><button class="btn" id="trainingBack">← Training</button></div><div class="training-target" id="trainingTarget">D1</div><div class="mini-status"><div><small>VERSUCHE</small><strong id="trainingAttempts">0</strong></div><div><small>TREFFER</small><strong id="trainingHits">0</strong></div><div><small>QUOTE</small><strong id="trainingRate">0%</strong></div></div><div class="mini-actions"><button class="btn primary" id="trainingHit">✓ Treffer</button><button class="btn" id="trainingMiss">MISS</button><button class="btn" id="trainingNext">Neues Ziel</button></div><p class="muted" id="trainingFeedback">Wähle Treffer oder MISS nach deinem Wurf.</p></div></section>
+<section class="page" id="settings"><h1 class="page-title" data-i="settings">Einstellungen</h1><p class="lead" data-i="settingsLead">Passe DARTZONE an deinen Spielstil an.</p><div class="card"><div class="settingsgrid"><div class="field"><label>🎵 DARTZONE Audio</label><label><input id="dzsound" type="checkbox" checked> Wurfsounds</label><label><input id="dzmusic" type="checkbox"> Lobby-Musik</label><label>Lautstärke <input id="dzvolume" type="range" min="0" max="100" value="25"></label><button id="dztest">Sound testen</button></div><div class="field"><label data-i="language">Sprache</label><select id="language"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="nl">Nederlands</option></select></div><div class="field"><label data-i="appearance">Darstellung</label><select id="appearance"><option value="light" data-i="light">Hell</option><option value="dark" data-i="dark">Dunkel</option></select></div><div class="field"><label data-i="caller">Caller (English)</label><select id="caller"><option value="on" data-i="on">An</option><option value="off" data-i="off">Aus</option></select></div><div class="field"><label data-i="botAverage">Bot Average</label><select id="botAverage"><option>25</option><option>35</option><option>45</option><option selected>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></div></div></div></section>
+<footer class="footer">DARTZONE <span style="color:var(--purple)">·</span> BY LUKA</footer></div><div class="celebration" id="celebration" aria-live="assertive"><div class="celebrate-card" id="celebrationCard"><div class="high-finish-scene hidden" id="highFinishScene" aria-hidden="true"><div class="hf-rays"></div><div class="hf-ring"></div><div class="hf-trophy">🏆</div><div class="hf-score" id="highFinishScore">100</div><div class="hf-label">INCREDIBLE CHECKOUT</div><div class="hf-stars">✦　✧　✦　✧　✦</div><div class="hf-confetti">🎉　✨　🎉　✨　🎉</div></div><div class="fishing-scene hidden" id="fishingScene"><div class="fishing-rod"></div><div class="fishing-line"></div><div class="fish">🐟</div><div class="water"></div></div><div class="celebrate-title" id="celebrationTitle">180!</div><div class="celebrate-sub" id="celebrationSub">ONE HUNDRED AND EIGHTY!</div></div></div><div class="toast" id="toast"></div>
+<script>
+const T={
+de:{newGame:"Neues Spiel",play:"Spiel",statistics:"Statistiken",settings:"Einstellungen",achievements:"🏅 Erfolge",fullscreen:"Vollbild",setupLead:"Stelle dein Match zusammen und wirf los.",camera:"Mit Kamera zählen",players:"Spieler",twoPlayers:"2 von 2 spielen mit",dartBot:"Darts-Bot",player:"Spieler",rules:"Spielregeln",startingPoints:"Startpunkte",free:"Frei",checkin:"Check-in",checkout:"Checkout",matchLength:"Spiellänge",sets:"Sets",legsPerSet:"Legs pro Set",rulesHint:"Das Match gewinnt, wer zuerst 3 Sets gewinnt. Ein Set gewinnt, wer zuerst 3 Legs gewinnt.",start:"Spiel starten",moreOptions:"Weitere Optionen",random:"Zufall",endMatch:"× Match beenden",boardNote:"Tippe auf ein Feld der Dartscheibe · Ring-Modus unten wählen",add:"Eintragen",miss:"MISS",undo:"↶ Rückgängig",nextTurn:"Spieler wechseln",statsLead:"Deine Leistungen im Überblick.",matchStats:"Match-Statistiken",settingsLead:"Passe DARTZONE an deinen Spielstil an.",language:"Sprache",appearance:"Darstellung",light:"Hell",dark:"Dunkel",caller:"Caller (English)",on:"An",off:"Aus",botAverage:"Bot Average",remaining:"Rest",turn:"am Wurf",after:"danach",bust:"BUST – überworfen!",winner:"GEWONNEN!",highest:"Höchster Wurf",avg:"3-Dart-Average",visits:"Aufnahmen",finish:"Höchstes Finish",points:"Punkte (0–60)",checkoutRule:"Double Out",gameShot:"Game shot"},
+en:{newGame:"New Game",play:"Play",statistics:"Statistics",settings:"Settings",achievements:"🏅 Achievements",fullscreen:"Fullscreen",setupLead:"Set up your match and let's play.",camera:"Count with camera",players:"Players",twoPlayers:"2 of 2 players",dartBot:"Darts Bot",player:"Player",rules:"Game Rules",startingPoints:"Starting score",free:"Custom",checkin:"Start rule",checkout:"Checkout",matchLength:"Match length",sets:"Sets",legsPerSet:"Legs per set",rulesHint:"First player to win 3 sets wins the match. First to 3 legs wins a set.",start:"Start game",moreOptions:"More options",random:"Random",endMatch:"× End match",boardNote:"Tap a dartboard segment · choose ring mode below",add:"Add score",miss:"MISS",undo:"↶ Undo",nextTurn:"Switch player",statsLead:"Your performance at a glance.",matchStats:"Match statistics",settingsLead:"Make DARTZONE your own.",language:"Language",appearance:"Appearance",light:"Light",dark:"Dark",caller:"Caller (English)",on:"On",off:"Off",botAverage:"Bot average",remaining:"Remaining",turn:"throwing",after:"next",bust:"BUST!",winner:"WON!",highest:"Highest score",avg:"3-dart average",visits:"Visits",finish:"Highest checkout",points:"Points (0–60)",checkoutRule:"Double Out",gameShot:"Game shot"},
+fr:{newGame:"Nouvelle partie",play:"Jouer",statistics:"Statistiques",settings:"Paramètres",achievements:"🏅 Succès",fullscreen:"Plein écran",setupLead:"Préparez votre match et jouez.",camera:"Compter avec la caméra",players:"Joueurs",twoPlayers:"2 joueurs sur 2",dartBot:"Bot de fléchettes",player:"Joueur",rules:"Règles du jeu",startingPoints:"Score de départ",free:"Libre",checkin:"Départ",checkout:"Fermeture",matchLength:"Durée du match",sets:"Sets",legsPerSet:"Manches par set",rulesHint:"Le premier à gagner 3 sets remporte le match. Le premier à 3 manches gagne un set.",start:"Commencer",moreOptions:"Plus d’options",random:"Aléatoire",endMatch:"× Terminer le match",boardNote:"Touchez une zone de la cible · choisissez l’anneau",add:"Valider",miss:"RATÉ",undo:"↶ Annuler",nextTurn:"Changer de joueur",statsLead:"Résumé de vos performances.",matchStats:"Statistiques du match",settingsLead:"Personnalisez DARTZONE.",language:"Langue",appearance:"Apparence",light:"Clair",dark:"Sombre",caller:"Annonceur (anglais)",on:"Activé",off:"Désactivé",botAverage:"Moyenne du bot",remaining:"Restant",turn:"à jouer",after:"ensuite",bust:"BUST !",winner:"GAGNÉ !",highest:"Meilleur score",avg:"Moyenne 3 fléchettes",visits:"Tours",finish:"Meilleure fermeture",points:"Points (0–60)",checkoutRule:"Sortie double",gameShot:"Fermeture"},
+es:{newGame:"Nuevo juego",play:"Jugar",statistics:"Estadísticas",settings:"Ajustes",achievements:"🏅 Logros",fullscreen:"Pantalla completa",setupLead:"Prepara tu partida y empieza a jugar.",camera:"Contar con cámara",players:"Jugadores",twoPlayers:"Juegan 2 de 2",dartBot:"Bot de dardos",player:"Jugador",rules:"Reglas del juego",startingPoints:"Puntuación inicial",free:"Libre",checkin:"Entrada",checkout:"Cierre",matchLength:"Duración",sets:"Sets",legsPerSet:"Legs por set",rulesHint:"Gana el primero que consiga 3 sets. Un set se gana al conseguir 3 legs.",start:"Empezar",moreOptions:"Más opciones",random:"Aleatorio",endMatch:"× Terminar partida",boardNote:"Toca un segmento de la diana · elige el anillo",add:"Añadir",miss:"FALLO",undo:"↶ Deshacer",nextTurn:"Cambiar jugador",statsLead:"Resumen de tu rendimiento.",matchStats:"Estadísticas de partida",settingsLead:"Personaliza DARTZONE.",language:"Idioma",appearance:"Apariencia",light:"Claro",dark:"Oscuro",caller:"Locutor (inglés)",on:"Activado",off:"Desactivado",botAverage:"Media del bot",remaining:"Restante",turn:"lanza",after:"después",bust:"¡BUST!",winner:"¡GANASTE!",highest:"Mayor puntuación",avg:"Media de 3 dardos",visits:"Rondas",finish:"Mejor cierre",points:"Puntos (0–60)",checkoutRule:"Doble salida",gameShot:"Cierre ganador"},
+nl:{newGame:"Nieuw spel",play:"Spelen",statistics:"Statistieken",settings:"Instellingen",achievements:"🏅 Prestaties",fullscreen:"Volledig scherm",setupLead:"Stel je wedstrijd samen en begin.",camera:"Tellen met camera",players:"Spelers",twoPlayers:"2 van 2 spelen mee",dartBot:"Darts-bot",player:"Speler",rules:"Spelregels",startingPoints:"Startscore",free:"Vrij",checkin:"Startregel",checkout:"Uitgooien",matchLength:"Wedstrijdlengte",sets:"Sets",legsPerSet:"Legs per set",rulesHint:"Wie als eerste 3 sets wint, wint de wedstrijd. Een set gaat naar wie eerst 3 legs wint.",start:"Start spel",moreOptions:"Meer opties",random:"Willekeurig",endMatch:"× Wedstrijd beëindigen",boardNote:"Tik op een dartbordvak · kies hieronder de ring",add:"Invoeren",miss:"MIS",undo:"↶ Ongedaan maken",nextTurn:"Speler wisselen",statsLead:"Je prestaties in één overzicht.",matchStats:"Wedstrijdstatistieken",settingsLead:"Pas DARTZONE aan.",language:"Taal",appearance:"Weergave",light:"Licht",dark:"Donker",caller:"Caller (Engels)",on:"Aan",off:"Uit",botAverage:"Botgemiddelde",remaining:"Resterend",turn:"aan de beurt",after:"daarna",bust:"BUST!",winner:"GEWONNEN!",highest:"Hoogste score",avg:"3-dartgemiddelde",visits:"Beurten",finish:"Hoogste finish",points:"Punten (0–60)",checkoutRule:"Double Out",gameShot:"Game shot"}};
+let lang='de',start=501,players=[],turn=0,visits=[],undoStack=[],soundOn=true,bot=false,botAverage=50,checkout='double',sets=3,legs=3,shots=[],current=0,matchDone=false,ring='S';
+let leagueActive=false,leagueBotCurrentAvg=40;
+let dzProgress=(()=>{try{return JSON.parse(localStorage.getItem('dartzoneProgress')||'null')||{coins:0,xp:0,owned:['basic'],equipped:{jersey:'#5947f5',pants:'#252b3b',shoes:'#ffffff',accessory:'none'},daily:{day:'',played:0,wins:0,claimed:[]}}}catch(e){return{coins:0,xp:0,owned:['basic'],equipped:{jersey:'#5947f5',pants:'#252b3b',shoes:'#ffffff',accessory:'none'},daily:{day:'',played:0,wins:0,claimed:[]}}}})();
+let dzCharacter=(()=>{try{return JSON.parse(localStorage.getItem('dartzoneCharacter')||'null')||{name:'Luka',skin:'#f2c7a5',hair:'classic',hairColor:'#27202a',jersey:'#5947f5',pants:'#252b3b',shoes:'#ffffff',accessory:'none'}}catch(e){return{name:'Luka',skin:'#f2c7a5',hair:'classic',hairColor:'#27202a',jersey:'#5947f5',pants:'#252b3b',shoes:'#ffffff',accessory:'none'}}})();
+const dzShopItems=[
+{id:'basic',name:'DARTZONE Starter',type:'Trikot',price:0,icon:'🎯',color:'#5947f5',desc:'Dein erstes offizielles DARTZONE-Trikot.'},
+{id:'fire',name:'Firestorm-Trikot',type:'Trikot',price:450,icon:'🔥',color:'#e34242',desc:'Feuriger Look für heiße Matches.'},
+{id:'ice',name:'Ice Pro-Trikot',type:'Trikot',price:650,icon:'❄️',color:'#2479d8',desc:'Kühler Style für eiskalte Checkouts.'},
+{id:'neon',name:'Neon-Nights-Trikot',type:'Trikot',price:800,icon:'⚡',color:'#168b62',desc:'Leuchtender Turnier-Look.'},
+{id:'stealth',name:'Stealth-Hoodie',type:'Trikot',price:950,icon:'🥷',color:'#171b2a',desc:'Dunkler Hoodie für den Fokus.'},
+{id:'gold',name:'Champion-Trikot',type:'Trikot',price:1400,icon:'🏆',color:'#b88a25',desc:'Goldener Look für echte Champions.'},
+{id:'whitepants',name:'Pro-Hose Weiß',type:'Hose',price:350,icon:'👖',color:'#e5e7eb',desc:'Klassische weiße Spielerhose.'},
+{id:'navypants',name:'Navy-Hose',type:'Hose',price:300,icon:'👖',color:'#293f77',desc:'Dunkelblaue Match-Hose.'},
+{id:'redshoes',name:'Blitz-Schuhe',type:'Schuhe',price:500,icon:'👟',color:'#e34242',desc:'Rote Schuhe mit Speed-Look.'},
+{id:'neonshoes',name:'Neon-Schuhe',type:'Schuhe',price:650,icon:'👟',color:'#c8ff36',desc:'Auffällige Schuhe in Neon.'},
+{id:'cap',name:'DARTZONE-Cap',type:'Accessoire',price:400,icon:'🧢',color:'#5947f5',desc:'Die Cap für deinen eigenen Style.'},
+{id:'crown',name:'Siegerkrone',type:'Accessoire',price:1800,icon:'👑',color:'#e5ad32',desc:'Zeig allen, wer die Nummer eins ist.'},
+{id:'headphones',name:'Arena-Kopfhörer',type:'Accessoire',price:900,icon:'🎧',color:'#171b2a',desc:'Der Soundtrack zum nächsten Sieg.'}
+];
+function dzProgressSave(){try{localStorage.setItem('dartzoneProgress',JSON.stringify(dzProgress))}catch(e){}}
+function dzCharSave(){try{localStorage.setItem('dartzoneCharacter',JSON.stringify(dzCharacter))}catch(e){}}
+function dzToday(){return new Date().toLocaleDateString('en-CA')}
+function dzEnsureDaily(){const day=dzToday();if(dzProgress.daily?.day!==day)dzProgress.daily={day,played:0,wins:0,claimed:[]};}
+function dzAddReward(coins,xp,reason){dzProgress.coins+=coins;dzProgress.xp+=xp;dzProgressSave();toast('🪙 +'+coins+' Münzen · +'+xp+' EP'+(reason?' · '+reason:''));dzRenderProgress()}
+function dzLevel(){return Math.floor((dzProgress.xp||0)/500)+1}
+function dzOwned(id){return (dzProgress.owned||['basic']).includes(id)}
+function dzRenderAvatar(targetId,small=false){
+ const el=$(targetId);if(!el)return;
+ const c=dzCharacter,skin=c.skin||'#f2c7a5',hair=c.hairColor||'#27202a',jersey=c.jersey||'#5947f5',pants=c.pants||'#252b3b',shoes=c.shoes||'#fff';
+ const hairShape=c.hair==='none'?'':c.hair==='spiky'?'<path d="M91 91 L91 61 L107 77 L119 48 L132 75 L151 47 L159 76 L180 58 L181 96Z"/>':c.hair==='short'?'<path d="M91 91 Q88 53 130 51 Q174 52 179 91 L164 82 L151 74 L133 80 L112 74Z"/>':'<path d="M88 101 Q78 53 119 48 Q165 39 181 77 L178 103 L164 82 Q142 67 119 80 L98 103Z"/>';
+ const accessory=c.accessory==='🧢'?'<path d="M86 78 Q132 32 180 78 L180 88 L88 88Z" fill="#22263b" stroke="#111522" stroke-width="4"/><path d="M145 83 Q189 79 199 92 Q170 99 143 91Z" fill="#7770ff"/>':c.accessory==='👑'?'<path d="M99 68 L91 37 L119 56 L135 25 L151 56 L180 36 L171 76Z" fill="#e6b84e" stroke="#8d6420" stroke-width="4"/>':c.accessory==='🎧'?'<path d="M83 104 Q80 42 133 42 Q186 42 183 104" fill="none" stroke="#202437" stroke-width="12"/><rect x="76" y="91" width="17" height="38" rx="8" fill="#7770ff"/><rect x="175" y="91" width="17" height="38" rx="8" fill="#7770ff"/>':'';
+ const glasses=c.accessory==='😎'?'<rect x="99" y="91" width="29" height="17" rx="6" fill="#171b2a" stroke="#c8d0e6" stroke-width="2"/><rect x="139" y="91" width="29" height="17" rx="6" fill="#171b2a" stroke="#c8d0e6" stroke-width="2"/><path d="M128 97 L139 97" stroke="#171b2a" stroke-width="5"/>':'';
+ el.innerHTML=`<div class="dz-person" ${small?'style="transform:scale('+(targetId==='matchAvatarArt'?'.32':'.72')+');transform-origin:center top;margin-bottom:-60px"':''}>
+ <svg viewBox="0 0 270 390" role="img" aria-label="DARTZONE Spielercharakter">
+ <defs>
+ <linearGradient id="dzJersey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${jersey}" stop-opacity="1"/><stop offset="1" stop-color="#111827" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="dzSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".48" stop-color="${skin}"/><stop offset="1" stop-color="#6e4234" stop-opacity=".28"/></linearGradient>
+ <linearGradient id="dzPant" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pants}"/><stop offset="1" stop-color="#101522"/></linearGradient>
+ <linearGradient id="dzShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shoes}"/><stop offset="1" stop-color="#687083"/></linearGradient>
+ </defs>
+ <!-- legs and shoes -->
+ <path d="M91 257 L132 257 L128 333 L121 354 L91 354 L88 335Z" fill="url(#dzPant)" stroke="#10131e" stroke-width="5"/>
+ <path d="M137 257 L179 257 L183 335 L178 354 L148 354 L141 333Z" fill="url(#dzPant)" stroke="#10131e" stroke-width="5"/>
+ <path d="M88 344 Q108 351 128 344 L132 365 Q129 379 111 381 L69 379 Q61 371 74 360Z" fill="url(#dzShoe)" stroke="#111522" stroke-width="5"/>
+ <path d="M145 344 Q165 351 184 344 L197 360 Q210 372 196 379 L151 381 Q137 376 139 365Z" fill="url(#dzShoe)" stroke="#111522" stroke-width="5"/>
+ <path d="M76 369 L123 369 M151 369 L199 369" stroke="${jersey}" stroke-width="5"/>
+ <!-- neck -->
+ <path d="M113 126 L113 151 Q135 169 157 151 L157 124Z" fill="url(#dzSkin)" stroke="#704b40" stroke-width="3"/>
+ <!-- arms behind torso -->
+ <path d="M91 163 Q70 174 62 208 L49 255 Q48 269 61 272 Q74 274 80 258 L104 209Z" fill="url(#dzSkin)" stroke="#704b40" stroke-width="4"/>
+ <path d="M177 163 Q198 174 207 208 L218 247 Q222 261 209 267 Q195 272 189 256 L165 207Z" fill="url(#dzSkin)" stroke="#704b40" stroke-width="4"/>
+ <!-- dart in right hand -->
+ <path d="M215 251 L233 219" stroke="#d7dce8" stroke-width="4" stroke-linecap="round"/><path d="M229 222 L242 211 L237 229Z" fill="#c8ff36"/>
+ <!-- shirt torso -->
+ <path d="M103 145 Q135 160 167 145 L190 163 Q204 176 194 207 L181 271 Q135 287 88 271 L76 207 Q66 176 83 163Z" fill="url(#dzJersey)" stroke="#101522" stroke-width="6"/>
+ <path d="M104 147 Q135 169 166 147 L155 169 L135 177 L114 168Z" fill="#101522" opacity=".8"/>
+ <path d="M88 184 L106 190 L99 248" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="5"/>
+ <path d="M181 184 L163 190 L171 248" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="5"/>
+ <path d="M112 202 L158 202" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+ <circle cx="135" cy="224" r="20" fill="#111522" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M122 224 L132 214 L141 226 L151 214" fill="none" stroke="#c8ff36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="135" y="251" fill="#fff" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="2">DARTZONE</text>
+ <!-- face -->
+ <path d="M92 83 Q94 48 135 48 Q176 48 178 85 L172 122 Q163 145 135 148 Q107 145 98 122Z" fill="url(#dzSkin)" stroke="#5d4038" stroke-width="4"/>
+ ${hairShape?`<g fill="${hair}" stroke="#161923" stroke-width="4" stroke-linejoin="round">${hairShape}</g>`:''}
+ <path d="M108 100 Q117 94 126 100 M145 100 Q154 94 163 100" stroke="#342a2b" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="118" cy="109" rx="4" ry="5" fill="#20202a"/><ellipse cx="153" cy="109" rx="4" ry="5" fill="#20202a"/>
+ <path d="M135 111 L130 124 L137 126" fill="none" stroke="#9c6857" stroke-width="3" stroke-linecap="round"/>
+ <path d="M122 135 Q135 143 149 134" fill="none" stroke="#743e3e" stroke-width="3" stroke-linecap="round"/>
+ ${glasses}${accessory}
+ <!-- shirt sleeve seams -->
+ <path d="M79 177 L99 190 M191 177 L171 190" stroke="#c8ff36" stroke-width="4" opacity=".85"/>
+ </svg></div>`;
+}
+function dzRenderCharacter(){dzRenderAvatar('characterAvatar');$('avatarNamePreview').textContent=dzCharacter.name||'Dein Spieler';$('avatarLevelPreview').textContent='Level '+dzLevel()+' · '+(leagueData.division===1?'Liga-1-Legende':'Liga '+leagueData.division+' Spieler');['Name','Skin','Hair','HairColor','Jersey','Pants','Shoes','Accessory'].forEach(k=>{const el=$('char'+k);if(el){const v=dzCharacter[k.charAt(0).toLowerCase()+k.slice(1)]||'';if(el.tagName==='SELECT'&&v&&!Array.from(el.options).some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent='Shop-Outfit';el.append(o)}el.value=v}});dzRenderAvatar('profileAvatar',true);$('matchAvatar').innerHTML='<div id="matchAvatarArt"></div><div><strong>'+escapeHtml(dzCharacter.name||'Dein Spieler')+'</strong><small style="display:block;color:var(--muted)">Dein Spieler</small></div>';dzRenderAvatar('matchAvatarArt',true);}
+function dzRenderShop(){const grid=$('shopGrid');if(!grid)return;$('shopCoins').textContent='🪙 '+dzProgress.coins.toLocaleString('de-DE')+' Münzen';grid.innerHTML=dzShopItems.map(it=>{const owned=dzOwned(it.id),equipped=(it.type==='Trikot'&&dzCharacter.jersey===it.color)||(it.type==='Hose'&&dzCharacter.pants===it.color)||(it.type==='Schuhe'&&dzCharacter.shoes===it.color)||(it.type==='Accessoire'&&dzCharacter.accessory===({cap:'🧢',crown:'👑',headphones:'🎧'}[it.id]));return `<div class="shop-item"><div class="shop-art" style="background:linear-gradient(145deg,#20283d,${it.color})">${it.icon}</div><strong>${it.name}</strong><small>${it.type} · ${it.desc}</small><small>${owned?'✓ In deinem Besitz':'🪙 '+it.price.toLocaleString('de-DE')}</small><button class="btn ${owned?'':'primary'}" data-shop="${it.id}">${owned?(equipped?'Ausgerüstet':'Ausrüsten'):'Kaufen'}</button></div>`}).join('');grid.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>dzShopAction(b.dataset.shop));}
+function dzShopAction(id){const it=dzShopItems.find(x=>x.id===id);if(!it)return;if(!dzOwned(id)){if(dzProgress.coins<it.price){toast('Nicht genug Münzen!');return}dzProgress.coins-=it.price;dzProgress.owned.push(id);toast(it.name+' gekauft!')}if(it.type==='Trikot')dzCharacter.jersey=it.color;if(it.type==='Hose')dzCharacter.pants=it.color;if(it.type==='Schuhe')dzCharacter.shoes=it.color;if(it.type==='Accessoire')dzCharacter.accessory=({cap:'🧢',crown:'👑',headphones:'🎧'}[id]);dzCharSave();dzProgressSave();dzRenderProgress();dzRenderCharacter();dzRenderShop();}
+function dzRenderTasks(){dzEnsureDaily();const d=dzProgress.daily,tasks=[{id:'played',name:'Erstes Ligaspiel',desc:'Spiele heute 1 Ligaspiel.',goal:1,value:d.played,reward:75},{id:'win',name:'Siegesserie starten',desc:'Gewinne heute 1 Ligaspiel.',goal:1,value:d.wins,reward:100},{id:'three',name:'Drei Siege',desc:'Gewinne heute 3 Ligaspiele.',goal:3,value:d.wins,reward:200}];$('dailyTasks').innerHTML=tasks.map(t=>{const done=t.value>=t.goal,claimed=d.claimed.includes(t.id);return `<div class="task-card"><strong>${done?'✓ ':''}${t.name}</strong><small>${t.desc}</small><div class="task-progress"><span style="width:${Math.min(100,t.value/t.goal*100)}%"></span></div><small>${Math.min(t.value,t.goal)} / ${t.goal} · 🪙 ${t.reward}</small><button class="btn ${done&&!claimed?'primary':''}" data-task="${t.id}" ${!done||claimed?'disabled':''}>${claimed?'Abgeholt':done?'Belohnung abholen':'In Arbeit'}</button></div>`}).join('');$('dailyTasks').querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const t=tasks.find(x=>x.id===b.dataset.task);if(!t||d.claimed.includes(t.id)||t.value<t.goal)return;d.claimed.push(t.id);dzAddReward(t.reward,50,'Tagesaufgabe');dzRenderTasks()});}
+function dzRenderProgress(){dzEnsureDaily();const level=dzLevel();$('profileName').textContent=dzCharacter.name||'Dein Spieler';$('profileCoins').textContent='🪙 '+dzProgress.coins.toLocaleString('de-DE');$('profileLevel').textContent=level;$('profileXP').textContent=dzProgress.xp;$('profileItems').textContent=Math.max(0,dzProgress.owned.length-1);$('profileRank').textContent='Liga '+leagueData.division+' · '+leagueData.wins+' Siege · '+leagueData.played+' Ligaspiele';const season=dzProgress.xp||0,tiers=[500,1000,1500,2000,2500],tier=tiers.filter(x=>season>=x).length+1,next=tiers[Math.min(tier-1,4)];$('seasonLevel').textContent='Stufe '+Math.min(5,tier)+' / 5';$('seasonBar').style.width=Math.min(100,season/2500*100)+'%';$('seasonRewards').innerHTML=tiers.map((x,i)=>'<div class="league-checkpoint '+(season>=x?'done':'')+'">'+(season>=x?'✓ ':'🔒 ')+'Stufe '+(i+1)+'<br><small>'+x+' EP</small></div>').join('');const trophies=[{n:'Erster Aufstieg',d:'Steige zum ersten Mal auf.',i:'🥉',ok:leagueData.promotions>=1},{n:'Liga 5 erreicht',d:'Erreiche Liga 5 oder höher.',i:'🥈',ok:leagueData.division<=5},{n:'Liga-1-Legende',d:'Erreiche die höchste Liga.',i:'🏆',ok:leagueData.division===1},{n:'10 Lig Siege',d:'Gewinne 10 Ligaspiele.',i:'🔥',ok:leagueData.wins>=10},{n:'50 Lig Siege',d:'Gewinne 50 Ligaspiele.',i:'👑',ok:leagueData.wins>=50},{n:'Unermüdlich',d:'Spiele 25 Ligaspiele.',i:'🎯',ok:leagueData.played>=25}];$('trophyShelf').innerHTML=trophies.map(t=>'<div class="shop-item '+(t.ok?'':'locked')+'"><div class="shop-art">'+t.i+'</div><strong>'+t.n+'</strong><small>'+t.d+'</small><small>'+(t.ok?'✓ Freigeschaltet':'🔒 Noch gesperrt')+'</small></div>').join('');dzRenderTasks();dzRenderShop();}
+function dzBindEditor(){const ids=['Name','Skin','Hair','HairColor','Jersey','Pants','Shoes','Accessory'];ids.forEach(k=>{const el=$('char'+k);if(!el)return;el.value=dzCharacter[k.charAt(0).toLowerCase()+k.slice(1)]||'';el.addEventListener('input',()=>{dzCharacter[k.charAt(0).toLowerCase()+k.slice(1)]=el.value;dzRenderCharacter()})});$('saveCharacter').onclick=()=>{dzCharacter.name=$('charName').value.trim()||'DARTZONE Spieler';dzCharSave();dzRenderCharacter();toast('Charakter gespeichert!')};$('charName').value=dzCharacter.name||'Luka';}
+
+let leagueData=(()=>{try{return JSON.parse(localStorage.getItem('dartzoneLeague')||'null')||{division:10,points:0,played:0,wins:0,losses:0,promotions:0,last:''}}catch(e){return{division:10,points:0,played:0,wins:0,losses:0,promotions:0,last:''}}})();
+function leagueSave(){try{localStorage.setItem('dartzoneLeague',JSON.stringify(leagueData))}catch(e){}}
+function leagueBotAvg(){const ranges={10:[24,38],9:[28,42],8:[32,47],7:[36,51],6:[40,56],5:[44,61],4:[48,66],3:[52,71],2:[57,76],1:[62,82]};const r=ranges[leagueData.division]||ranges[10];return Math.round(r[0]+Math.random()*(r[1]-r[0]))}
+function leagueRender(){const d=leagueData.division,p=leagueData.points,next=p<4?4:p<8?8:12;$('leagueDivision').textContent='LIGA '+d;$('leagueBar').style.width=(p/12*100)+'%';$('leaguePoints').textContent=p+' / 12 Punkte';$('leagueNext').textContent=p>=12?'Aufstieg bereit':'Nächster Checkpoint: '+next;$('leagueStatus').textContent=d===1?'Du bist in der höchsten Liga! Halte dich an der Spitze.':'Noch '+(12-p)+' Punkte bis zum Aufstieg in Liga '+(d-1)+'.';$('leagueCheckpoints').innerHTML=[4,8,12].map(n=>'<div class="league-checkpoint '+(p>=n?'done':'')+'">'+(p>=n?'✓ ':'')+'Checkpoint '+n+'</div>').join('');$('leaguePlayed').textContent=leagueData.played;$('leagueWins').textContent=leagueData.wins;$('leagueLosses').textContent=leagueData.losses;$('leaguePromotions').textContent=leagueData.promotions;$('leagueLastResult').textContent=leagueData.last||'Gewinn: +3 Punkte · Niederlage: −1 Punkt. Checkpoints schützen deinen Fortschritt.'}
+function leagueStart(){dzRenderCharacter();leagueActive=true;leagueBotCurrentAvg=leagueBotAvg();const playerName=$('setupPlayers').querySelector('input')?.value.trim()||'Luka';$('setupPlayers').innerHTML='';addSetupPlayer(playerName);addSetupPlayer('Darts-Bot');$('starts').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.textContent.trim()==='501'));$('setsValue').textContent='1';$('legsValue').textContent='1';checkout='double';$('checkout').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.v==='double'));init();$('matchTitle').textContent='LIGA '+leagueData.division+' · 501 · Double Out';$('matchSub').textContent='Division Rivals · Ligaspiel'}
+function leagueFinish(won){leagueData.played++;dzEnsureDaily();dzProgress.daily.played++;dzProgress.xp+=won?120:60;let reward=won?100:35;if(won){leagueData.wins++;dzProgress.daily.wins++;leagueData.points=Math.min(12,leagueData.points+3);leagueData.last='Sieg! +3 Ligapunkte · +100 Münzen.'}else{leagueData.losses++;const floor=Math.floor(leagueData.points/4)*4;leagueData.points=Math.max(floor,leagueData.points-1);leagueData.last='Niederlage. −1 Ligapunkt – dein Checkpoint schützt dich. +35 Münzen.'}dzProgress.coins+=reward;if(leagueData.points===4||leagueData.points===8){dzProgress.coins+=150;dzProgress.xp+=75;leagueData.last+=' Checkpoint-Bonus: +150 Münzen!'}if(leagueData.points>=12){if(leagueData.division>1){leagueData.division--;leagueData.promotions++;leagueData.points=0;dzProgress.coins+=300;dzProgress.xp+=250;leagueData.last='🎉 AUFSTIEG! Willkommen in Liga '+leagueData.division+'. +300 Münzen!'}else{leagueData.points=12;dzProgress.coins+=100;leagueData.last='👑 Liga 1 verteidigt! +100 Münzen.'}}dzProgressSave();leagueSave();leagueActive=false;players=[];shots=[];current=0;leagueRender();dzRenderProgress();dzRenderCharacter();go('league');toast(leagueData.last)}
+
+const $=id=>document.getElementById(id),tr=k=>T[lang][k]||T.de[k]||k;
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{let k=el.dataset.i;if(T[lang][k])el.textContent=T[lang][k]});$('matchTitle').textContent=start+' · '+tr('checkoutRule');render()}
+function closeNav(){const n=$('mainNav'),t=$('menuToggle'),s=$('navScrim');n?.classList.remove('open');t?.classList.remove('open');s?.classList.remove('open');t?.setAttribute('aria-expanded','false');t?.setAttribute('aria-label','Menü öffnen')}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));closeNav();if(page==='statistics'||page==='achievements')stats();if(page==='dashboard')dashboard();if(['character','shop','profile','league'].includes(page)){dzRenderCharacter();dzRenderProgress()}}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('menuToggle').onclick=()=>{const open=!$('mainNav').classList.contains('open');$('mainNav').classList.toggle('open',open);$('menuToggle').classList.toggle('open',open);$('navScrim').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
+$('navScrim').onclick=closeNav;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function say(s){if(!soundOn||$('caller')?.value==='off'||!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(s);u.lang='en-GB';speechSynthesis.speak(u)}
+function init(){start=leagueActive?501:(+$('starts').querySelector('.selected')?.textContent||501);sets=leagueActive?1:(+$('setsValue')?.textContent||3);legs=leagueActive?1:(+$('legsValue')?.textContent||3);let rows=[...$('setupPlayers').querySelectorAll('.setup-player')];let entries=rows.map(row=>({name:row.querySelector('input')?.value.trim(),avg:leagueActive&&row.querySelector('input')?.value.trim()==='Darts-Bot'?leagueBotCurrentAvg:+(row.querySelector('.bot-average-inline')?.value||$('botAverage').value||50)})).filter(x=>x.name);if(entries.length<2)entries=[{name:'Spieler 1',avg:50},{name:'Spieler 2',avg:50}];players=entries.map(x=>make(x.name,x.avg));turn=0;visits=[];undoStack=[];shots=[];current=0;matchDone=false;render();go('play')}
+function make(name,avg=50){return{name,score:start,visits:[],darts:0,high:0,finish:0,sets:0,legs:0,turnSum:0,checkoutAttempts:0,checkoutHits:0,wins:0,legStreak:0,comebackWins:0,bot:name==='Darts-Bot',botAverage:avg}}
+function save(){undoStack.push(JSON.stringify({players,turn,visits,shots,current,matchDone,sets,legs}));if(undoStack.length>60)undoStack.shift()}
+function celebrate(kind,detail=''){const wrap=$('celebration'),card=$('celebrationCard');card.className='celebrate-card '+(kind==='180'?'celebrate-180':kind==='fish'?'celebrate-fish':'celebrate-high');$('fishingScene').classList.toggle('hidden',kind!=='fish');$('highFinishScene').classList.toggle('hidden',kind!=='high');if(kind==='high')$('highFinishScore').textContent=detail;$('celebrationTitle').textContent=kind==='180'?'180!':kind==='fish'?'170!':'HIGH FINISH';$('celebrationSub').textContent=kind==='180'?'ONE HUNDRED AND EIGHTY!':kind==='fish'?'BIG FISH!':detail+' CHECKOUT!';wrap.classList.remove('show');void wrap.offsetWidth;wrap.classList.add('show');clearTimeout(window.dartzoneCelebrationTimer);window.dartzoneCelebrationTimer=setTimeout(()=>wrap.classList.remove('show'),kind==='fish'?3200:kind==='high'?4200:2500)}
+
+function announceCheckoutTurn(delay=900){
+ const announcedTurn=turn;
+ setTimeout(()=>{
+  if(turn!==announcedTurn||current!==0||matchDone)return;
+  const p=players[turn];
+  if(!p||p.score<2||p.score>170)return;
+  if(p.score===170){
+   say('You have 170 remaining. You have the chance of big fish!');
+  }else{
+   say('You have '+p.score+' remaining.');
+  }
+ },delay);
+}
+
+function addDart(v,botThrow=false){
+ if(players[turn]?.bot&&!botThrow)return;
+ if(matchDone)return;
+ if(!Number.isInteger(v)||v<0||v>60)return;
+ playDartSound(v===0?'miss':v>=51?'triple':'hit');
+ save();
+ let p=players[turn],before=p.score,remaining=before-v;
+ if(current===0&&before>1&&before<=170)p.checkoutAttempts=(p.checkoutAttempts||0)+1;
+ shots.push(v);current++;p.darts++;p.high=Math.max(p.high,v);
+ let bust=remaining<0||(remaining===1&&checkout==='double')||(remaining===0&&checkout==='double'&&v!==50&&(v%2!==0||v>40))||(remaining===0&&checkout==='master'&&!(v===50||(v<=40&&v%2===0)||v%3===0));
+ if(bust){
+  p.turnSum-=shots.reduce((a,b)=>a+b,0);
+  p.visits.push(0);visits.push({name:p.name,score:0});
+  toast(tr('bust'));say('Bust.');
+  shots=[];current=0;turn=(turn+1)%players.length;
+  announceCheckoutTurn(3500);
+ }else{
+  p.score=remaining;p.turnSum+=v;
+  if(remaining===0){
+   const visit=shots.reduce((a,b)=>a+b,0);
+   p.visits.push(visit);visits.push({name:p.name,score:visit});
+   const finish=before+shots.slice(0,-1).reduce((a,b)=>a+b,0);
+   p.finish=Math.max(p.finish,finish);p.legs++;p.checkoutHits=(p.checkoutHits||0)+1;
+   p.wins=(p.wins||0)+1;p.legStreak=(p.legStreak||0)+1;
+   if(players.some(op=>op!==p&&before>op.score))p.comebackWins=(p.comebackWins||0)+1;
+   players.filter(op=>op!==p).forEach(op=>op.legStreak=0);
+   toast(p.name+' gewinnt das Leg!');say('Game shot. '+p.name+' wins the leg!');
+   if(finish===170){celebrate('fish','170')}else if(finish>=100){celebrate('high',String(finish))}
+   const legsToWin=legs,setsToWin=sets;
+   if(p.legs>=legsToWin){p.sets++;players.forEach(op=>op.legs=0);toast(p.name+' gewinnt den Satz!');say(p.name+' wins the set!')}
+   if(p.sets>=setsToWin){
+    if(leagueActive){render();leagueFinish(!p.bot);return;}
+    toast(p.name+' gewinnt das Match! Neues Match startet…');say(p.name+' wins the match! New match.');
+    players.forEach(op=>{op.score=start;op.sets=0;op.legs=0});
+   }else{players.forEach(op=>op.score=start);}
+   shots=[];current=0;turn=(turn+1)%players.length;matchDone=false;
+  }else if(current===3){
+   let visit=shots.reduce((a,b)=>a+b,0);
+   p.visits.push(visit);visits.push({name:p.name,score:visit});
+   say(callerText(visit,remaining));
+   if(visit===180)celebrate('180');else if(visit===170)celebrate('fish','170');
+   shots=[];current=0;turn=(turn+1)%players.length;
+   announceCheckoutTurn(3500);
+  }
+ }
+ render();if(!matchDone&&players[turn]?.bot)setTimeout(botDart,1100);
+}
+
+function callerText(v,r){if(v===180)return'ONE HUNDRED AND EIGHTY!';if(v===140)return'One hundred and forty!';if(v===100)return'One hundred!';return v+' scored.'}
+function botDart(){
+ if(matchDone||!players[turn]?.bot)return;
+ const p=players[turn],avg=p.botAverage||+$('botAverage').value||botAverage;
+ const remaining=p.score;
+ let v=Math.max(0,Math.min(60,Math.round(avg/3+(Math.random()-.5)*avg/2)));
+ const canFinish=t=>checkout==='single'||t.kind==='double'||(checkout==='master'&&t.kind==='triple');
+ if(remaining<=60){
+  const finishes=checkoutTargets().filter(t=>t.v===remaining&&canFinish(t));
+  if(finishes.length){v=finishes[Math.floor(Math.random()*finishes.length)].v;}
+  else{
+   // Avoid endless busts on impossible double-out leftovers.
+   const safeMax=Math.max(0,remaining-2);
+   v=Math.min(v,safeMax);
+   if(checkout==='double'&&((remaining-v)===1))v=Math.max(0,v-1);
+  }
+ }else if(remaining-v<2){v=Math.max(0,remaining-2);}
+ addDart(v,true);
+}
+
+function checkoutTargets(){
+ const a=[];
+ for(let n=1;n<=20;n++){a.push({v:n,label:'S'+n,kind:'single'});a.push({v:n*2,label:'D'+n,kind:'double'});a.push({v:n*3,label:'T'+n,kind:'triple'});}
+ a.push({v:25,label:'SB',kind:'bull'});a.push({v:50,label:'DB',kind:'double'});
+ return a;
+}
+function checkoutRoutes(score){
+ const targets=checkoutTargets().sort((a,b)=>b.v-a.v);
+ const last=t=>checkout==='single'||t.kind==='double'||(checkout==='master'&&t.kind==='triple');
+ const result=[];
+ function walk(left,path){
+  for(const t of targets){
+   if(t.v===left&&last(t))result.push([...path,t.label]);
+   if(path.length<2&&t.v<left)walk(left-t.v,[...path,t.label]);
+  }
+ }
+ if(score>0&&score<=180)walk(score,[]);
+ return result.sort((a,b)=>a.length-b.length).slice(0,12);
+}
+function updateCheckoutAssistant(){
+ const box=$('checkoutAssistant'),routesEl=$('checkoutRoutes'),scoreEl=$('checkoutScore');
+ if(!box||!routesEl)return;
+ if(!players.length){scoreEl.textContent='';routesEl.innerHTML='<div class="checkout-empty">Starte ein Spiel, um Checkout-Wege zu sehen.</div>';return;}
+ const score=players[turn]?.score??0;
+ scoreEl.textContent='Rest: '+score;
+ if(score>170&&checkout==='double'){routesEl.innerHTML='<div class="checkout-empty">Über 170 Punkte – aktuell kein Checkout in 3 Darts möglich.</div>';return;}
+ if(score<=1){routesEl.innerHTML='<div class="checkout-empty">Kein Checkout möglich.</div>';return;}
+ const routes=checkoutRoutes(score).filter(r=>r.length<=3-current).slice(0,3);
+ if(!routes.length){routesEl.innerHTML='<div class="checkout-empty">Mit '+(3-current)+' verbleibenden Darts nicht auscheckbar.</div>';return;}
+ routesEl.innerHTML=routes.map((r,i)=>'<div class="checkout-route">'+r.join(' · ')+'<small>'+r.length+' Dart'+(r.length===1?'':'s')+'</small></div>').join('');
+}
+
+function render(){if(!players.length)return;$('scoreCards').innerHTML=players.map((p,i)=>{let av=p.darts?p.turnSum/p.darts*3:0;return `<div class="card scorecard ${i===turn&&!matchDone?'active':''}"><div class="scorehead"><span><i class="dot"></i>${escapeHtml(leagueActive&&p.bot?'Liga-Gegner':p.name)}</span>${p.bot?'<span class="small">BOT</span>':''}</div><div class="turnline"><span>${i===turn?tr('turn'):tr('after')}</span><span>Sets <b>${p.sets}</b> · Legs <b>${p.legs}</b></span></div><div class="scorebig">${p.score}</div><div class="dartboxes">${[0,1,2].map(j=>`<div class="dartbox">${i===turn?(shots[j]??''):''}</div>`).join('')}</div><div class="scorefoot"><span>Summe <b>${i===turn?shots.reduce((a,b)=>a+b,0):0}</b></span><span>Ø <b>${leagueActive&&p.bot?'—':av.toFixed(1).replace('.',',')}</b></span></div></div>`}).join('');$('boardTurn').textContent=(leagueActive&&players[turn].bot?'Liga-Gegner':players[turn].name)+' '+tr('turn');$('dartCount').textContent='Wurf '+(current+1)+' / 3';$('lastHit').textContent='Pfeil '+(current+1)+' von 3 · Feld auswählen';$('history').innerHTML=visits.slice(-10).reverse().map(v=>`<span class="chip">${escapeHtml(v.name)}: ${v.score}</span>`).join('');$('matchTitle').textContent=start+' · '+(checkout==='double'?'Double Out':checkout==='master'?'Master Out':'Straight Out');updateCheckoutAssistant()}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function dashboard(){
+ const all=players||[];const totalDarts=all.reduce((a,p)=>a+(p.darts||0),0);const totalVisits=all.reduce((a,p)=>a+(p.visits||[]).length,0);const total180=all.reduce((a,p)=>a+(p.visits||[]).filter(v=>v===180).length,0);const bestFinish=Math.max(0,...all.map(p=>p.finish||0));const avgs=all.map(p=>p.darts?(p.turnSum/p.darts*3):0);const avg=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:0;
+ $('dashboardStats').innerHTML=[['🎯',totalDarts,'Geworfene Darts'],['🔥',total180,'180er'],['📊',avg.toFixed(1),'Ø 3-Dart-Average'],['🏆',bestFinish,'Höchstes Finish']].map(x=>`<div class="dash-stat"><span>${x[0]} ${x[2]}</span><strong>${x[1]}</strong></div>`).join('');
+ const recent=all.flatMap(p=>(p.visits||[]).slice(-5).map(v=>({name:p.name,score:v}))).slice(-12).reverse();$('dashboardRecent').innerHTML=recent.length?recent.map(v=>`<span class="chip">${escapeHtml(v.name)} · ${v.score}</span>`).join(''):'<span class="muted">Noch keine Aufnahmen vorhanden. Starte dein erstes Match!</span>';
+}
+function stats(){
+ $('statsGrid').innerHTML=players.map(p=>`<div class="stat"><strong>${(p.darts?p.turnSum/p.darts*3:0).toFixed(1)}</strong><span>${escapeHtml(p.name)} · ${tr('avg')}</span></div><div class="stat"><strong>${p.high}</strong><span>${escapeHtml(p.name)} · ${tr('highest')}</span></div><div class="stat"><strong>${p.finish}</strong><span>${escapeHtml(p.name)} · ${tr('finish')}</span></div>`).join('')+`<div class="stat"><strong>${visits.length}</strong><span>${tr('visits')}</span></div>`;
+ const allVisits=players.flatMap(p=>p.visits||[]);
+ const totalVisitPoints=allVisits.reduce((a,b)=>a+b,0);
+ const ton=allVisits.filter(v=>v>=100).length;
+ const tonForty=allVisits.filter(v=>v>=140).length;
+ const oneEighties=allVisits.filter(v=>v===180).length;
+ const firstNineGroups=players.filter(p=>(p.visits||[]).length>=3).map(p=>p.visits.slice(0,3));
+ const firstNineAvg=firstNineGroups.length?(firstNineGroups.flat().reduce((a,b)=>a+b,0)/(9*firstNineGroups.length)).toFixed(1):'–';
+ const checkoutAttempts=players.reduce((a,p)=>a+(p.checkoutAttempts||0),0);
+ const checkoutHits=players.reduce((a,p)=>a+(p.checkoutHits||0),0);
+ const checkoutRate=checkoutAttempts?Math.round(checkoutHits/checkoutAttempts*100)+'%':'–';
+ $('proStatsGrid').innerHTML=[
+  [''+ton,'100+ Aufnahmen'],[''+tonForty,'140+ Aufnahmen'],[''+oneEighties,'180er'],[firstNineAvg,'First 9 Average'],
+  [checkoutRate,'Checkout-Quote'],[''+checkoutHits,'Checkouts getroffen'],[''+Math.max(0,...players.map(p=>p.finish||0)),'Höchstes Finish'],[''+totalVisitPoints,'Geworfene Punkte']
+ ].map(([v,l])=>`<div class="pro-stat"><strong>${v}</strong><span>${l}</span></div>`).join('');
+ $('proStatsGrid').innerHTML += players.map(p=>{const pv=p.visits||[];const p180=pv.filter(v=>v===180).length;const p140=pv.filter(v=>v>=140).length;const p100=pv.filter(v=>v>=100).length;const first9=pv.slice(0,3);const f9=first9.length===3?(first9.reduce((a,b)=>a+b,0)/3).toFixed(1):'–';const rate=p.checkoutAttempts?Math.round((p.checkoutHits||0)/p.checkoutAttempts*100)+'%':'–';return `<div class="stat" style="grid-column:1/-1"><strong>${escapeHtml(p.name)}</strong><span>Spielerübersicht</span><div class="pro-stats-grid"><div class="pro-stat"><strong>${(p.darts?p.turnSum/p.darts*3:0).toFixed(1)}</strong><span>3-Dart-Average</span></div><div class="pro-stat"><strong>${f9}</strong><span>First 9 Average</span></div><div class="pro-stat"><strong>${p100}</strong><span>100+ Aufnahmen</span></div><div class="pro-stat"><strong>${p140}</strong><span>140+ Aufnahmen</span></div><div class="pro-stat"><strong>${p180}</strong><span>180er</span></div><div class="pro-stat"><strong>${rate}</strong><span>Checkout-Quote</span></div><div class="pro-stat"><strong>${p.checkoutHits||0}/${p.checkoutAttempts||0}</strong><span>Checkouts getroffen / versucht</span></div><div class="pro-stat"><strong>${p.finish||0}</strong><span>Höchstes Finish</span></div><div class="pro-stat"><strong>${pv.reduce((a,b)=>a+b,0)}</strong><span>Gesamtpunkte</span></div><div class="pro-stat"><strong>${p.legs||0}</strong><span>Gewonnene Legs</span></div></div></div>`}).join('');
+ const achievements=[
+  {icon:'🎯',name:'Erste 180',desc:'Mindestens eine 180 geworfen',ok:p=>(p.visits||[]).filter(v=>v===180).length>=1},
+  {icon:'🔥',name:'10 × 180',desc:'Zehnmal 180 geworfen',ok:p=>(p.visits||[]).filter(v=>v===180).length>=10},
+  {icon:'💎',name:'100 × 180',desc:'Einhundertmal 180 geworfen',ok:p=>(p.visits||[]).filter(v=>v===180).length>=100},
+  {icon:'🐟',name:'Big Fish – 170 Checkout',desc:'Ein 170er Checkout geschafft',ok:p=>(p.finish||0)>=170},
+  {icon:'🏆',name:'100er High Finish',desc:'Checkout mit mindestens 100 Punkten',ok:p=>(p.finish||0)>=100},
+  {icon:'🚀',name:'140 Club',desc:'Mindestens eine Aufnahme mit 140 Punkten',ok:p=>(p.visits||[]).some(v=>v>=140)},
+  {icon:'⚡',name:'9-Darter',desc:'Ein Leg mit genau 9 Darts beendet',ok:p=>(p.darts||0)<=9&&(p.legs||0)>0},
+  {icon:'🎖️',name:'10 Spiele gewonnen',desc:'Zehn Legs/Spiele gewonnen',ok:p=>(p.wins||0)>=10},
+  {icon:'👑',name:'50 Spiele gewonnen',desc:'Fünfzig Legs/Spiele gewonnen',ok:p=>(p.wins||0)>=50},
+  {icon:'🎯',name:'100 Checkouts',desc:'Einhundert Checkouts getroffen',ok:p=>(p.checkoutHits||0)>=100},
+  {icon:'💪',name:'Comeback-Sieger',desc:'Ein Spiel trotz Rückstand gewonnen',ok:p=>(p.comebackWins||0)>=1},
+  {icon:'🔥',name:'Drei Legs hintereinander gewonnen',desc:'Drei Legs in Folge gewonnen',ok:p=>(p.legStreak||0)>=3}
+ ];
+ $('achievementList').innerHTML=players.length
+  ? players.map(p=>`<div class="achievement-player">${escapeHtml(p.name)} · ${achievements.filter(a=>a.ok(p)).length}/${achievements.length} freigeschaltet</div>`+achievements.map(a=>`<div class="achievement ${a.ok(p)?'':'locked'}"><div class="achievement-icon">${a.icon}</div><div><strong>${a.name}</strong><small>${a.ok(p)?'✓ Freigeschaltet':a.desc}</small></div></div>`).join('')).join('')
+  : achievements.map(a=>`<div class="achievement locked"><div class="achievement-icon">${a.icon}</div><div><strong>${a.name}</strong><small>${a.desc}</small></div></div>`).join('');
+ if(!players.length){
+  $('statsGrid').innerHTML='<div class="stat"><strong>–</strong><span>Noch keine Spieldaten</span></div>';
+  $('proStatsGrid').innerHTML='<div class="pro-stat"><strong>Starte ein Match</strong><span>Deine Werte erscheinen hier automatisch nach dem Spielen.</span></div>';
+ }
+}
+
+$('starts').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('starts').querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');if(b.textContent!=='Frei')start=+b.textContent});
+function segEvents(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');fn?.(b.dataset.v)})}segEvents('checkout',v=>checkout=v||'double');
+
+$('startGame').onclick=init;
+$('leaguePlay').onclick=leagueStart;
+$('leagueReset').onclick=()=>{if(!confirm('Deinen kompletten Liga-Fortschritt wirklich zurücksetzen?'))return;leagueData={division:10,points:0,played:0,wins:0,losses:0,promotions:0,last:'Liga-Fortschritt wurde zurückgesetzt.'};leagueSave();leagueRender();toast('Liga zurückgesetzt')};
+leagueRender();dzBindEditor();dzRenderCharacter();dzRenderProgress();
+$('resetStats').onclick=()=>{if(!players.length){toast('Noch keine Statistiken vorhanden.');return}if(!confirm('Alle Statistiken und Erfolge dieses Spiels zurücksetzen? Die aktuellen Restpunkte bleiben erhalten.'))return;players.forEach(p=>{p.visits=[];p.darts=0;p.high=0;p.finish=0;p.turnSum=0;p.checkoutAttempts=0;p.checkoutHits=0;p.wins=0;p.legStreak=0;p.comebackWins=0;p.legs=0;p.sets=0});visits=[];shots=[];current=0;undoStack=[];render();stats();toast('Statistiken zurückgesetzt')};
+$('quickNew').onclick=()=>go('setup');$('botMode').onclick=()=>{let row=[...$('setupPlayers').querySelectorAll('.setup-player')].find(r=>r.querySelector('input')?.value==='Darts-Bot');if(row){row.remove();$('botMode').classList.remove('primary');toast('Darts-Bot entfernt')}else{addSetupPlayer('Darts-Bot');$('botMode').classList.add('primary');toast('Bot hinzugefügt – AVG auswählen')} };
+$('addPlayer').onclick=()=>addSetupPlayer('Spieler '+($('setupPlayers').querySelectorAll('input').length+1));
+$('setupPlayers').addEventListener('click',e=>{if(e.target.classList.contains('remove-player')){let rows=$('setupPlayers').querySelectorAll('.setup-player');if(rows.length<=1){toast('Mindestens ein Spieler muss bleiben.');return}e.target.closest('.setup-player').remove()}});
+function addSetupPlayer(name){let row=document.createElement('div');row.className='setup-player';let av=document.createElement('div');av.className='avatar';av.textContent=name.slice(0,2).toUpperCase();let input=document.createElement('input');input.value=name;input.maxLength=18;input.addEventListener('input',()=>{av.textContent=input.value.slice(0,2).toUpperCase()||'??';if(input.value.trim()==='Darts-Bot'&&!row.querySelector('.bot-average-inline'))addBotAverageSelect(row)});let del=document.createElement('button');del.className='btn';del.textContent='×';del.onclick=()=>row.remove();row.append(av,input);if(name==='Darts-Bot')addBotAverageSelect(row);row.append(del);$('setupPlayers').append(row)}
+function addBotAverageSelect(row){if(row.querySelector('.bot-average-inline'))return;let sel=document.createElement('select');sel.className='bot-average-inline';sel.setAttribute('aria-label','Bot Average');[25,35,45,50,60,70,80,90,100].forEach(v=>{let o=document.createElement('option');o.value=String(v);o.textContent=v+' AVG';if(v===+( $('botAverage')?.value||50))o.selected=true;sel.append(o)});row.append(sel)}
+
+$('miss').onclick=()=>addDart(0);
+$('undo').onclick=()=>{if(!undoStack.length)return;let s=JSON.parse(undoStack.pop());players=s.players;turn=s.turn;visits=s.visits;shots=s.shots;current=s.current;matchDone=s.matchDone;if(s.sets)sets=s.sets;if(s.legs)legs=s.legs;render();toast('Undo')};$('nextTurn').onclick=()=>{save();shots=[];current=0;turn=(turn+1)%players.length;render()};
+$('endMatch').onclick=()=>{matchDone=true;go('setup')};
+$('sound').onclick=$('playSound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊':'🔇';$('playSound').textContent=soundOn?'🔊':'🔇'};
+function toggleFullscreen(){
+  const isMobile=window.matchMedia('(max-width: 900px)').matches;
+  if(document.fullscreenElement){document.exitFullscreen?.();document.body.classList.remove('mobile-fullscreen');return}
+  if(isMobile){
+    document.body.classList.toggle('mobile-fullscreen');
+    document.documentElement.requestFullscreen?.().catch?.(()=>{});
+  }else if(document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().catch(()=>document.body.classList.toggle('mobile-fullscreen'));
+  }else document.body.classList.toggle('mobile-fullscreen');
+}
+$('full').onclick=$('playFull').onclick=toggleFullscreen;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('mobile-fullscreen')});
+$('language').onchange=e=>{lang=e.target.value;applyLang()};$('appearance').onchange=e=>document.body.classList.toggle('dark',e.target.value==='dark');$('caller').onchange=()=>{};$('botAverage').onchange=e=>botAverage=+e.target.value;
+$('cameraToggle').onclick=()=>{toast('Kamera-Autoscoring ist als Beta vorgemerkt.');$('cameraToggle').classList.toggle('on')};
+$('setsMinus').onclick=()=>{$('setsValue').textContent=Math.max(1,+$('setsValue').textContent-1)};$('setsPlus').onclick=()=>{$('setsValue').textContent=+$('setsValue').textContent+1};$('legsMinus').onclick=()=>{$('legsValue').textContent=Math.max(1,+$('legsValue').textContent-1)};$('legsPlus').onclick=()=>{$('legsValue').textContent=+$('legsValue').textContent+1};
+function buildBoard(){
+ const board=$('board'),nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','0 0 500 500');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label','Interaktives Dartboard');svg.style.width='100%';svg.style.height='100%';svg.style.display='block';
+ const cx=250,cy=250;
+ function pt(r,a){let q=(a-90)*Math.PI/180;return [cx+r*Math.cos(q),cy+r*Math.sin(q)]}
+ function path(r1,r2,a1,a2){
+  let p1=pt(r2,a1),p2=pt(r2,a2),p3=pt(r1,a2),p4=pt(r1,a1);
+  return `M${p1[0]},${p1[1]} A${r2},${r2} 0 0 1 ${p2[0]},${p2[1]} L${p3[0]},${p3[1]} A${r1},${r1} 0 0 0 ${p4[0]},${p4[1]} Z`;
+ }
+ function add(tag,attrs,parent=svg){
+  let e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e;
+ }
+ const cream='#eef2f8',navy='#19243a',lime='#baff32',blue='#55aaff',black='#111827';
+ // Board backing and outer rim, matching the clean second reference image.
+ add('circle',{cx,cy,r:248,fill:navy,stroke:'#090d16','stroke-width':5});
+ nums.forEach((n,i)=>{
+  let a=-9+i*18,light=i%2===0,base=light?cream:navy,ink=light?'#101827':'#f1f4fa';
+  // Inner and outer single-scoring fields.
+  [[43,132,base,'S',1],[154,222,base,'S',1]].forEach(([r1,r2,color,zone,mult])=>{
+   let e=add('path',{d:path(r1,r2,a,a+18),fill:color,stroke:black,'stroke-width':2.4,tabindex:0,role:'button','aria-label':zone+' '+n,'data-score':n*mult});
+   e.style.cursor='pointer';e.style.touchAction='manipulation';
+   e.addEventListener('click',()=>addDart(n*mult));
+   e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();addDart(n*mult)}});
+  });
+  // Triple ring: alternating blue and lime, as in the reference.
+  let tripleColor=i%2===0?blue:lime;
+  let tr=add('path',{d:path(132,154,a,a+18),fill:tripleColor,stroke:black,'stroke-width':2.4,tabindex:0,role:'button','aria-label':'Triple '+n,'data-score':n*3});
+  tr.style.cursor='pointer';tr.style.touchAction='manipulation';
+  tr.addEventListener('click',()=>addDart(n*3));
+  tr.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();addDart(n*3)}});
+  // Double ring at the outside.
+  let doubleColor=i%2===0?lime:blue;
+  let db=add('path',{d:path(222,246,a,a+18),fill:doubleColor,stroke:black,'stroke-width':2.4,tabindex:0,role:'button','aria-label':'Double '+n,'data-score':n*2});
+  db.style.cursor='pointer';db.style.touchAction='manipulation';
+  db.addEventListener('click',()=>addDart(n*2));
+  db.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();addDart(n*2)}});
+  let [x,y]=pt(187,a+9);
+  let tx=add('text',{x,y,fill:ink,'font-size':24,'font-weight':900,'text-anchor':'middle','dominant-baseline':'middle','pointer-events':'none'});
+  tx.textContent=n;
+ });
+ // Bull: 25 outer green ring, 50 inner red bullseye.
+ // Use SVG-coordinate hit testing on pointerup so mouse, pen and touch all work reliably.
+ add('circle',{cx,cy,r:88,fill:lime,stroke:black,'stroke-width':5,'pointer-events':'none'});
+ add('circle',{cx,cy,r:38,fill:'#d93636',stroke:black,'stroke-width':5,'pointer-events':'none'});
+ let center=add('text',{x:250,y:258,fill:'#ffffff','font-size':20,'font-weight':800,'text-anchor':'middle','pointer-events':'none'});
+ center.textContent='50';
+ svg.style.pointerEvents='auto';
+ svg.addEventListener('pointerup',ev=>{
+   const rect=svg.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
+   const x=(ev.clientX-rect.left)*500/rect.width;
+   const y=(ev.clientY-rect.top)*500/rect.height;
+   const radius=Math.hypot(x-cx,y-cy);
+   if(radius<=88){
+     ev.preventDefault();ev.stopPropagation();
+     if(radius<=38)addDart(50);
+     else addDart(25);
+   }
+ },true);
+ board.replaceChildren(svg);
+}
+buildBoard();
+
+initSetup();function initSetup(){};dashboard();
+
+// Fuchsjagd: two local players, one sector per successful dart
+const foxOrder=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+let fx=null,fxHistory=[],fxStartIndex=0,fxFirst=1;
+const fe=id=>document.getElementById(id);
+fe('foxStart').innerHTML=foxOrder.map(n=>`<option value="${n}">${n}</option>`).join('');
+fe('foxStart').value='20';
+function foxStart(){document.querySelectorAll('.mini-card').forEach(c=>c.classList.add('hidden'));fe('miniPlay').classList.add('hidden');fe('foxPlay').classList.remove('hidden');foxReset();}
+function foxReset(){fxStartIndex=foxOrder.indexOf(+fe('foxStart').value);fx={p:[0,0],turn:fxFirst,darts:[],done:false,winner:null,last:''};fxHistory=[];foxRender();}
+function foxThrow(n){if(fx.done)return;fxHistory.push(JSON.stringify(fx));let t=fx.turn, target=foxOrder[(fxStartIndex+fx.p[t])%20],hit=n===target;fx.darts.push(hit);fx.last=hit?'✓ '+n+' getroffen!':'✕ Daneben – Ziel war '+target;if(hit){fx.p[t]++;if((t===0&&fx.p[t]>=fx.p[1])||(t===1&&fx.p[t]>=21)){fx.done=true;fx.winner=t;}}if(!fx.done&&fx.darts.length===3){fx.turn=1-t;fx.darts=[];}foxRender();}
+function foxRender(){let t=fx.turn,gap=fx.p[1]-fx.p[0];fe('foxDog').textContent=fx.p[0]+' Schritte';fe('foxFox').textContent=fx.p[1]+' Schritte';fe('foxGap').textContent=gap===0?'Direkt dahinter!':Math.max(0,gap)+' Felder';let target=foxOrder[(fxStartIndex+fx.p[t])%20];fe('foxTurn').textContent=fx.done?(fx.winner?'🦊 Fuchs gewinnt!':'🐶 Hund gewinnt!'):(t?'🦊 Fuchs':'🐶 Hund')+' · Ziel '+target;fe('foxText').textContent=fx.done?'Jagd beendet – jetzt können die Rollen getauscht werden.':fx.last||'Der Fuchs muss zuerst fliehen. Jeder Treffer bringt ein Feld weiter.';fe('foxDots').textContent=Array.from({length:3},(_,i)=>fx.darts[i]===true?'🟢':fx.darts[i]===false?'❌':'⚪').join(' ');fe('foxResult').textContent=fx.done?(fx.winner?'Fuchs gerettet!':'Schnapp! Der Hund hat den Fuchs eingeholt.'):'Fuchs: '+fx.p[1]+'/21 · Hund: '+fx.p[0]+'/21';fe('foxSwap').disabled=!fx.done;fe('foxMiss').disabled=fx.done;let h='<circle cx="180" cy="180" r="178" fill="#17212b" stroke="#8da6ba" stroke-width="2"/>';for(let i=0;i<20;i++){let a=(i*18-99)*Math.PI/180,b=(i*18-81)*Math.PI/180;let n=foxOrder[i];let col=n===target?'#35c7ff':i%2?'#e7e9e9':'#303943';let xy=(r,z)=>`${180+r*Math.cos(z)},${180+r*Math.sin(z)}`;h+=`<path data-fox="${n}" d="M180,180 L${xy(143,a)} A143,143 0 0,1 ${xy(143,b)} Z" fill="${col}" stroke="#8595a3" stroke-width="1"/><text x="${180+159*Math.cos((a+b)/2)}" y="${185+159*Math.sin((a+b)/2)}" fill="white" text-anchor="middle" font-size="13" pointer-events="none">${n}</text>`;}h+='<circle cx="180" cy="180" r="13" fill="#37a86c"/><circle cx="180" cy="180" r="6" fill="#e95757"/>';for(let j=0;j<2;j++){let i=(fxStartIndex+fx.p[j])%20,a=(i*18-90)*Math.PI/180;h+=`<text x="${180+125*Math.cos(a)+(j?12:-12)}" y="${185+125*Math.sin(a)}" text-anchor="middle" font-size="22" pointer-events="none">${j?'🦊':'🐶'}</text>`;}fe('foxBoard').innerHTML=h;fe('foxBoard').querySelectorAll('[data-fox]').forEach(e=>e.onclick=()=>foxThrow(+e.dataset.fox));}
+fe('foxMiss').onclick=()=>foxThrow(0);fe('foxUndo').onclick=()=>{if(fxHistory.length){fx=JSON.parse(fxHistory.pop());foxRender();}};fe('foxRestart').onclick=foxReset;fe('foxStart').onchange=foxReset;fe('foxSwap').onclick=()=>{fxFirst=1-fxFirst;foxReset();};fe('foxBack').onclick=()=>{fe('foxPlay').classList.add('hidden');document.querySelectorAll('.mini-card').forEach(c=>c.classList.remove('hidden'));};
+// Independent DARTZONE mini-games
+let miniMode='clock', miniStep=1, miniScore=0, miniDarts=0, miniRound=1, miniDone=false, miniLast='–';
+const miniNames={clock:'Around the Clock',bob:"Bob's 27",high:'High Score',cricket:'Cricket',shanghai:'Shanghai',killer:'Killer-Training',halve:'Halve-It'};
+function miniStart(mode){miniMode=mode;if(mode==='fox'){foxStart();return;}document.getElementById('foxPlay').classList.add('hidden');miniStep=1;miniScore=mode==='bob'?27:0;miniDarts=0;miniRound=1;miniDone=false;miniLast='–';window.miniMarks={};window.miniLives=3;window.miniShanghai={s:0,d:0,t:0};$('miniPlay').classList.remove('hidden');document.querySelectorAll('.mini-card').forEach(c=>c.classList.add('hidden'));$('miniTitle').textContent=miniNames[mode];$('miniInstructions').textContent=({clock:'Treffe die Zahlen 1 bis 20 und Bull.',bob:'Triff jedes Doppel von 1 bis 20 und Bull.',high:'Sammle in 30 Darts möglichst viele Punkte.',cricket:'Schließe 20, 19, 18, 17, 16, 15 und Bull mit je drei Treffern.',shanghai:'Triff in jeder Runde Single, Double und Triple der aktuellen Zahl.',killer:'Trainiere die Doppel. Du hast drei Leben – jeder Fehlwurf kostet eins.',halve:'Triff sieben vorgegebene Ziele. Ein Fehlwurf halbiert deine Punkte.'})[mode];$('miniNumber').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')+'<option value="25">Bull</option>';$('miniRing').value=mode==='bob'||mode==='killer'?'2':'1';miniRender();go('minigames')}
+function miniRender(){
+ let target=miniMode==='clock'?(miniStep<=20?String(miniStep):'BULL'):miniMode==='bob'?(miniStep<=20?'D'+miniStep:'BULL'):miniMode==='high'?'Runde '+miniRound:miniMode==='cricket'?['20','19','18','17','16','15','BULL'][miniStep-1]||'🏆':miniMode==='shanghai'?'Runde '+miniRound:miniMode==='killer'?'D'+miniStep:({halve:['20','19','D16','17','T10','15','BULL'][miniStep-1]||'🏆'})[miniMode];
+ $('miniTarget').textContent=miniDone?'🏆':target;$('miniProgress').textContent=miniMode==='high'?`${Math.min(miniRound,10)} / 10 Runden`:miniMode==='shanghai'?`${Math.min(miniRound,7)} / 7 Runden`:miniMode==='halve'?`${Math.min(miniStep,7)} / 7 Ziele`:`${Math.min(miniStep,miniMode==='cricket'?7:21)} / ${miniMode==='cricket'?7:21}`;$('miniScore').textContent=miniMode==='killer'?`${miniLives} Leben · ${miniScore} Treffer`:miniScore;$('miniLast').textContent=miniLast;
+ $('miniHint').textContent=miniDone?'Challenge beendet! Starte neu oder wähle ein anderes Minispiel.':miniMode==='bob'?'Nur Doppel zählen – ein Fehlwurf kostet die doppelten Zielpunkte.':miniMode==='cricket'?'Drei Marks schließen ein Feld. Triple zählt drei, Double zwei.':miniMode==='shanghai'?'In einer Runde müssen Single, Double und Triple der Zahl getroffen werden.':miniMode==='killer'?'Triff das angezeigte Doppel und behalte deine Leben.':miniMode==='halve'?'Ein Treffer gibt Punkte, ein MISS halbiert den Punktestand.':'Wähle Zahl und Ring, dann Treffer eintragen.';
+ $('miniHit').disabled=miniDone;$('miniMiss').disabled=miniDone;$('miniNumber').disabled=miniDone;$('miniRing').disabled=miniDone;
+ if(['clock','bob'].includes(miniMode)&&miniStep<=20)$('miniNumber').value=String(miniStep);if(['clock','bob'].includes(miniMode)&&miniStep===21)$('miniNumber').value='25';
+ if(miniMode==='cricket')$('miniNumber').value=String([20,19,18,17,16,15,25][Math.min(6,miniStep-1)]);if(miniMode==='shanghai')$('miniNumber').value=String(Math.min(7,miniRound));if(miniMode==='killer'){$('miniNumber').value=String(Math.min(20,miniStep));$('miniRing').value='2'}if(miniMode==='halve'){const t=[20,19,16,17,10,15,25][Math.min(6,miniStep-1)];$('miniNumber').value=String(t);$('miniRing').value=[1,1,2,1,3,1,2][Math.min(6,miniStep-1)]}
+}
+function miniThrow(hit){if(miniDone)return;let n=+$('miniNumber').value,m=+$('miniRing').value;miniDarts++;let label=hit?(n===25?(m===2?'Bull':'25'):`${m===1?'S':m===2?'D':'T'}${n}`):'MISS';miniLast=label;
+ if(miniMode==='clock'){let expected=miniStep<=20?miniStep:25;if(hit&&n===expected){miniStep++;if(miniStep>21)miniDone=true}}
+ else if(miniMode==='bob'){let target=miniStep<=20?miniStep:25;if(hit&&n===target&&m===2)miniScore+=target===25?50:target*2;else miniScore-=target===25?50:target*2;miniStep++;if(miniScore<0||miniStep>21)miniDone=true}
+ else if(miniMode==='high'){if(hit)miniScore+=n===25?(m===2?50:25):n*m;if(miniDarts%3===0){miniRound++;if(miniRound>10)miniDone=true}}
+ else if(miniMode==='cricket'){const target=[20,19,18,17,16,15,25][miniStep-1];if(hit&&n===target){window.miniMarks[target]=(window.miniMarks[target]||0)+m;if(window.miniMarks[target]>=3)miniStep++;}if(miniStep>7)miniDone=true;}
+ else if(miniMode==='shanghai'){const target=miniRound;if(hit&&n===target){if(m===1)window.miniShanghai.s=1;if(m===2)window.miniShanghai.d=1;if(m===3)window.miniShanghai.t=1;miniScore+=n*m;}if(miniDarts%3===0){if(window.miniShanghai.s&&window.miniShanghai.d&&window.miniShanghai.t)miniScore+=100;miniRound++;window.miniShanghai={s:0,d:0,t:0};if(miniRound>7)miniDone=true;}}
+ else if(miniMode==='killer'){if(hit&&n===miniStep&&m===2){miniScore++;miniStep++;if(miniStep>20)miniDone=true}else if(!hit||n!==miniStep||m!==2){window.miniLives--;if(window.miniLives<=0)miniDone=true}}
+ else if(miniMode==='halve'){const targets=[20,19,16,17,10,15,25],rings=[1,1,2,1,3,1,2],idx=miniStep-1;if(hit&&n===targets[idx]&&m===rings[idx])miniScore+=n===25?50:n*m;else miniScore=Math.floor(miniScore/2);miniStep++;if(miniStep>7)miniDone=true;}
+ miniRender();if(miniDone){$('miniHint').textContent=miniMode==='clock'?'🎉 Alle Ziele getroffen!':`Challenge beendet nach ${miniDarts} Darts.`;}
+}
+document.querySelectorAll('.mini-card').forEach(c=>c.addEventListener('click',()=>miniStart(c.dataset.mini)));$('miniHit').onclick=()=>miniThrow(true);$('miniMiss').onclick=()=>miniThrow(false);$('miniRestart').onclick=()=>miniStart(miniMode);$('miniBack').onclick=()=>{$('miniPlay').classList.add('hidden');document.querySelectorAll('.mini-card').forEach(c=>c.classList.remove('hidden'))};
+// Focused practice modes
+let trainingMode='doubles',trainingTarget=1,trainingAttempts=0,trainingHits=0;
+function trainingStart(mode){trainingMode=mode;trainingAttempts=0;trainingHits=0;$('trainingPlay').classList.remove('hidden');document.querySelectorAll('.training-card').forEach(c=>c.classList.add('hidden'));$('trainingTitle').textContent=({doubles:'Doppeltraining',triples:'Tripletraining',checkout:'Checkouttraining'})[mode];$('trainingDescription').textContent=({doubles:'Triff das angezeigte Doppel.',triples:'Triff das angezeigte Triple.',checkout:'Übe den Finish-Wert. Wähle einen passenden Checkout-Weg und markiere, ob du ihn geschafft hast.'})[mode];trainingNewTarget();go('training')}
+function trainingNewTarget(){if(trainingMode==='checkout'){const possible=Array.from({length:169},(_,i)=>i+2).filter(n=>![159,162,163,165,166,168,169].includes(n));trainingTarget=possible[Math.floor(Math.random()*possible.length)];}else trainingTarget=Math.floor(Math.random()*20)+1;$('trainingTarget').textContent=trainingMode==='checkout'?trainingTarget:(trainingMode==='doubles'?'D':'T')+trainingTarget;$('trainingFeedback').textContent='Ziel bereit – wirf deine drei Darts und werte deinen Versuch aus.'}
+function trainingRecord(hit){trainingAttempts++;if(hit)trainingHits++;$('trainingAttempts').textContent=trainingAttempts;$('trainingHits').textContent=trainingHits;$('trainingRate').textContent=Math.round(trainingHits/trainingAttempts*100)+'%';const msg=hit?'🎯 Treffer eingetragen!':'MISS – weiter geht’s.';trainingNewTarget();$('trainingFeedback').textContent=msg+' Nächstes Ziel: '+$('trainingTarget').textContent;}
+document.querySelectorAll('.training-card').forEach(c=>c.addEventListener('click',()=>trainingStart(c.dataset.training)));$('trainingHit').onclick=()=>trainingRecord(true);$('trainingMiss').onclick=()=>trainingRecord(false);$('trainingNext').onclick=trainingNewTarget;$('trainingBack').onclick=()=>{$('trainingPlay').classList.add('hidden');document.querySelectorAll('.training-card').forEach(c=>c.classList.remove('hidden'))};
+
+
+
+const dartSounds={hit:new Audio('data:audio/wav;base64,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FAALAAwABgAEAAQAAQD7//v/8P/0//L/7v/p/+T/4//f/97/2P/U/9X/0f/S/87/yP/H/8n/w/+9/8D/vf+8/7z/uf+4/7H/tf+z/7P/rv+w/6r/sP+q/6n/qf+r/6v/qf+o/6v/p/+p/6r/qv+r/6z/qf+r/6v/sP+x/7L/sP+z/7b/s/+3/7j/u/+//73/wP+//8L/xP/M/8j/y//R/9L/1v/W/9f/3P/e/+X/5v/o/+f/6v/y//D/9f/5//z//P/+/wEABgAHAA0ADAASABIAEwAVABgAHgAfACIAJgAlACwAKgAvAC4AMQA0ADMAOQA5ADkAPgA/AEMAQABFAEMARABDAEQARgBHAEwASwBJAEoASABKAEwASQBKAE4ASwBJAE0ASABJAEcASABKAEoASQBIAEIARQBBAEEAPgA+ADwAOgA7ADkAOAAxADMAMAAvACwAKQApACUAIgAhAB0AHgAZABgAFAARABAADgAMAAkACAADAAAA//8AAPz/+//0//P/8f/x/+z/7v/q/+n/4//k/+D/3//c/9j/1//W/9b/1P/T/87/z//M/8r/yP/G/8n/xf/E/8T/wP/E/8T/wf/A/8L/vv+9/77/wP+8/7v/vv+8/73/v/+8/73/v/++/8D/w//A/8L/w//H/8b/xv/G/8n/yv/N/83/zf/Q/9P/1P/T/9j/2P/Z/9v/3f/f/+H/5f/k/+r/7P/q/+3/7//y//X/9v/6//j///8AAP//AQADAAgABgAKAAwAEAAPABEAFQAXABoAGwAcABwAIQAjACIAJAAmACgAKwAsACsALAAvAC4AMwAxADIAMwA1ADcANgA2ADgANgA7ADgAOgA6ADwAOQA8ADsAOQA6ADoAOgA4ADoAOQA4ADYANQA0ADUANQAyADMAMwAvADAALQAuACoAKwAoACcAJwAjACEAHwAhAB0AHQAbABcAFgAWABQAEwAOAA4ADQALAAgABwAFAAMAAQD///z//P/5//j/9//2//P/8v/v/+//7P/q/+r/5//m/+X/5P/g/+D/3//c/9z/2//b/9n/2f/W/9X/1P/T/9T/0f/R/9H/0P/P/9D/zv/Q/8z/zv/O/8z/zv/M/83/zP/N/83/zv/P/87/z//Q/9H/0P/T/9P/0v/T/9f/2P/X/9j/2//c/9v/3P/d/+D/4v/i/+P/5v/n/+j/6P/s/+v/7P/v//H/8//0//f/+f/6//r//P//////AAACAAMABAAGAAkACQAMAA4ADwAPABMAEgAVABYAGAAZABkAHAAdAB8AHgAeACIAIwAiACUAIwAmACgAJwApACkAKQApACsAKwArACwALAArACsALQAtAC0ALgAtAC0ALQAtACsALAAsACoAKgAqACkAKQAoACYAJgAmACQAIwAiACEAIQAgAB8AHQAcABwAGwAYABgAGAAVABMAEwARABAADwAOAAsACgAIAAgABQAFAAQAAQAAAAAA/f/+//z/+v/5//f/9v/0//T/8f/w//D/7f/s/+3/7P/p/+j/5v/n/+b/5P/k/+T/4v/g/9//3//g/93/3P/c/9z/2//b/9v/2f/b/9n/2v/a/9n/2f/a/9j/2f/a/9n/2//Z/9v/2v/a/w=='),triple:new Audio('data:audio/wav;base64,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1P/L/8v/xf/D/8P/wP+5/7r/sP+0/7P/sf+t/6n/qv+o/6n/pf+j/6b/pf+p/6f/pf+n/6z/qf+n/67/rv+y/7b/t/+6/7f/v//B/8X/xf/M/8r/1P/S/9f/2//h/+b/6P/r//L/8//4//7/AQAFAAkACgAPABMAGwAeACIAIwAoAC0ALAAyADQAOAA9ADwAQABAAEMARABNAEgASwBPAE8AUQBQAE8AUQBRAFUAUwBTAE4ATQBSAEwATQBMAEsARwBDAEIAQwA+AD8AOQA5ADMALgArACgAKAAjACAAHgAXABgAEAAPAAgABQACAPz//f/3//L/8v/t/+z/5P/l/97/2//V/9L/0P/N/8//y//F/8T/wP+//7//uv+5/7z/uP+2/7n/s/+1/7P/tP+3/7j/uf+4/7X/uf+4/7v/uv++/7//v//E/8f/yf/H/83/zv/S/9T/1v/b/93/4P/k/+X/7P/s//H/9P/2//v///8CAAUACgALAA4AEgAYABoAHgAdACAAJAAqACkAMAAxADQAMwA4ADgAOwA8ADsAPQBAAEMAQwBEAEIARQBEAEQAQgBBAEUAQwBCAEIAPgBCAEEAPQA8ADwANwA0ADQAMwAtACoAKgAmACQAIwAdABsAGQAVABMAEwALAAoABwAGAAEA/f/5//j/9f/0/+//6//p/+f/5P/f/+D/2//Y/9b/0//R/8//z//L/83/zP/G/8b/xf/F/8X/w//E/8D/xP/D/8D/wf/B/8X/wv/E/8X/yP/G/8j/y//N/8//0P/R/9H/1//a/9n/3P/e/+L/5v/o/+j/6v/v//D/9v/2//n//P8AAAMABAAGAAsADAASABEAFgAZABwAHAAhACMAIwAmACgAKgArAC8AMAAxADEAMgAyADYANwA2ADgAOgA3ADoANwA6ADcAOQA3ADcANwA0ADMAMgAzADAAMAAuACsAKQApACgAJgAhACAAHwAdABkAGAAVABMADwAMAAgABwAEAAIAAAAAAPv/+f/2//X/8f/u/+7/6v/o/+b/5P/g/+D/3v/b/9r/2P/Y/9b/1f/T/9H/0P/P/9D/zv/N/87/zf/M/87/zP/P/8z/zv/P/87/0P/Q/9L/0v/T/9X/1v/Z/9n/2//d/9//4P/k/+X/5v/o/+3/7//w//L/9v/5//n//P/9/wAAAwAFAAYACgAMAA4ADwAUABMAFQAYABsAHQAeACEAIwAkACQAJgAoACcAKQArACoAKwAsAC4ALQAvADAALwAuADAALQAvAC4ALgAtACsALAAqACoAJwAlACYAJQAiACIAHgAeAB0AGgAZABYAFAASABEADgAMAAoACAAFAAIAAgAAAP7//f/6//j/9v/0//H/8f/u/+z/6v/o/+b/5f/k/+D/4P/g/93/2//b/9n/2v/Z/9j/1v/W/9f/1//V/9b/1//V/9X/1//X/9j/2P/Z/9n/2v/a/9z/3P/e/+D/4P/j/+T/5P/o/+n/6v/t/+7/8P/x//X/9f/3//r/+v/8/wAAAgACAAQABQAJAAsADAAOABEAEQASABQAFgAZABkAGgAbAB0AHgAfACEAIQAkACMAJAAlACQAJgAmACUAJwAnACYAJwAlACcAJQAkAA=='),miss:new Audio('data:audio/wav;base64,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AQATAA8A6f/m/xMA8P8aABIA4P8VAPH/4/8OAAUA5P/9//f/AAAEAPj/8P/m/wQADgDu/wAA4v8YAPD////5/+n/HAAXAAMAGwAPAPv/9f/7/w4A8v/l//j/AAAZAOz/EwAeABwA5f/+//P/FQD2/wMA4v/u/wMA9P8HAP7/BQAAABAA7v8YAA8A8f/i//v/8P/3/xQAFgAbAOP/CQAUAA0A6f8BAPH/AADm/x0ADADp/xgAFwABAAsA+f8bAOj/6f/r/xIA6P8DAP3/GgDx//P/9v8RAAsADQD2//T/6f/w/w8ABADt/+7////7/wEAGQDw//b/9P/s/+7/CgARAAoA6P8SAPf/6//z//n/AAAJAPT/GgDo//v//v8NAPP///8PAO7/5/8RABkA7f8QAPr/BgAHAAQA9P8PAOj/6v8UAP7/7v8UABAA+P/q////8P8DABAA+//p/wkA8P/y//H/9v8SAOr/BQD0//f//P8CAOv/9v/v//L/EgABAAYADgAOABcADQD6/wIAAAATAAAA+//y//j/8/8SAAwA7P8WAAEADAAWABUA7v8HAPb/DgASAOz/FgD0/w8ADQD6/w8ADwDy/wQADQAIABIA7P8IABMAAgACAPP/FQAQAAAA+P8AAO//9f/0/wEA6/8RAPT/8f8JABEADgD5/+z/AwARAAsADgAOABMA+/8SAPz/8P/4//L/8/8SAAsAEgAGAPP/EgAHABEACwD1/wMA9P/5/wcA8v8JABEAEQD8/xMAEgDu/wMAEAASAPb/AgAQAPP/CQD2/xIA9P8OAPH/BwAFAA4A/v/4//f/8P/3//L/7v/8/wgAEQAOAAAA/P8BAPL/AAANAAUABgD0//H/DAD5//r/EADx//X//P8IAAEADgDy/wMABAAAAPD/DwD1/w0A9f/z//b/9v8GAAcABwD4//n/+P/x/wIACwD1//z//v/6/wUAAwD2//H/9v/6//P/CwD6//3/AAAFAPP/AQD2/wwA/P////n////4//n/8v8IAAUA8//8/wEADgACAAEACgAKAP7/AQALAAAACwAAAPP/DAAGAAAADAAJAAUAAwD1/wcA9/8OAA4ACQD1//7/DgD//w4AAwAJAPn/DAAMAPT//f/9//v/+v///woACAADAAAA/v/+//b/AgAHAAwADAABAPX/+v8BAPz//v/9/wAAAwD0//r/9/8DAAUA9P8KAPz/+f8GAAsACgDz/wgA+//7/wAABQD2/wkA9/8MAP//CAD6//7/AwD4//n/CAAGAAYACQAIAAAA+P/8/wAA9/8JAAkA9P/5/wgACAD6////CgAFAPv/CAAAAAMA9//1//3/AgD4/wkAAgD9//j/CQAGAAQA+//+//j/AQALAAgAAwAEAPv//v/1/wYABgD1/wkAAwACAPX/+/8HAPz/CgADAP///v/9//v/AAAEAAcA/v/3/wAAAwAHAP7/AwACAPz/+P/3/wsAAwAIAPv/BAAIAPz/+f8FAAgABgAGAAIAAwADAAQAAwAKAPv////+//b/BAABAPr/BAD7/wAABgAIAAMAAAAHAAcABwD6//j/+f/7/wYABQD6/wMA/f/4//7/BQD9/wUA/f/8//z/BwAAAAcAAQAIAPj/BwAAAAcA/v/8//j/BwD5//v///8BAAcAAAD9/wQABQAAAAIA+v8CAPf//P8FAPr/BQAAAAUA+f8CAAIA//8IAP7/+P/7//7/9//9/wYA+/8DAAIA/P8DAP7/+v/+/wEA+v8FAP3//f8EAAEA/v8GAAgA/v8HAP7/+/8HAAcA///8/wMA+v8EAAEA+//+/wIA+P8GAPz/AAD5/wgAAgACAPj/AwD///7/AAAAAPv/AwACAP3/AgACAP3/AQD6/wUA+v8DAPr/+v/6//z//P/9/wAA/P8DAP3/+f8AAPz/BgD+//n/AgAGAAUAAgD7//r/AAADAPr//f/8/wcA/f8AAPr/+//5//3/BAD+/wMA+v8DAPr/BQACAPz//v8AAAEABQD6/wQA/P///wYA/f///wUABAACAAQA+/8CAPr/BgD8////AQAEAAIA/P////7/+v8CAAQABgD7/wUA+/////r//f/+/wIAAgADAAEAAAAGAAIA/v8AAAIA+/8CAP3//v8CAP//BAAAAAYA+/8BAPz/BAAEAAQA+/8AAP3/BgD7//3/AQD///3/AAADAAAABAAAAPz/AAABAPv///8AAPr/+/8BAAEA/v8AAP3/AgAFAP//+//9/wAAAAABAAAAAQACAPz/AwD9////BAAFAP7/AAACAPv//P/8/wIAAgD8/wEA/f8FAP//AAADAAIA/P8AAAQAAwABAAMAAAABAAUA/P8AAAAA+/8EAAMAAAAAAAQA/f8AAAIA/P///wEABAAAAP//BQAEAAIA/v8FAAUAAAD8/wAAAgACAP7/AgADAAIABAABAP3/AQD+////AQAFAAEABAAAAAIA///8////AAAAAAEAAAACAAMA/v8DAAMAAAD8//3/AQD9/wIA/f/+//7/AwABAP7/AgD8/wMA/f8DAAIAAwACAAAA/v8CAAIA/v8BAAQA//8EAAQA//8AAPz//v8BAAIAAwADAAMAAQABAAIAAAAAAAIABAD///7/AQD+//3/AAD//wAAAAD9/wAA/v///wEA/f/9/////P8DAAEAAQAAAAAA//8CAP///v/+//3/AAAAAAAA/f/+//7///////7/AgAAAAQAAgAEAPz/AQAAAAMAAAABAAMAAQD//wMAAwAAAAAA//8DAAIA//8CAAAA/f8DAP7/AAADAP7/AwAAAP3//f8BAAIAAgAAAP3/AAABAAMAAgABAAMAAQD+/wAA///9//3/AgAAAAAA/v///wAAAAAAAP3/AQAAAAEAAAABAAAAAQD9/wMA/v8CAP///f8BAAAAAAABAAAAAAD+/wAAAgAAAAMA/v8BAAIAAgABAAAAAwAAAAAA/v/9/wAAAAADAP//AQACAP//AAABAAAA/v///wIA/v/+/wIAAgACAAIAAwAAAAAA///+//7/AQAAAP///v8BAP7/AAACAP//AAAAAP//AAAAAAAA//8AAP3//////wEAAAACAP7/AQACAAAAAAD//wAA/v8AAAIAAgD+/wAA//8CAP7//v/+/wAA/v8AAAAAAAACAAAAAAADAAAAAQAAAP//AQABAP//AAAAAAAAAAAAAAIAAQAAAP//AAAAAP//AgAAAAIAAQAAAAAA//8AAP7/AAD+////AgAAAAAAAAD+/wIAAAABAAAAAQABAP//AAD//wAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAAAAAD//////v8AAP////8AAAEA/v///wEAAQAAAAAA/////wEA/v/+/wAA//8AAP7/AAD+//////8CAAAAAAD+/wEAAAD///7/AAACAAEA//8BAAAAAQABAP//AAD//wEAAAAAAAAA//8AAP////8BAAAAAAD/////AAAAAP7/AQAAAP//AAD//wAAAQABAAEAAAAAAAAA/v8AAP//AQABAAAAAAABAAEAAAD/////AAD//wEAAAABAAAA//8AAAEAAAD///7/AAAAAAAAAAD//wAA//8BAAAAAAAAAAAAAQAAAAEAAAAAAAAA//8AAAAAAAAAAAEAAAABAAAAAAD/////AAAAAAAAAAAAAP//AQD+//////8BAAAA//////////8AAAEAAAAAAAAAAAABAAEAAAAAAP//AAABAAAA//8AAAAA////////////////AQABAAAAAAAAAAAAAAD/////AAABAAEAAAABAAAAAAD//wEAAAAAAAAA/////wAAAQABAAEAAQABAAAAAAABAAAAAAAAAAEAAAAAAAAA////////AAABAAAAAAAAAAEAAAD//wEAAAD//wAAAQD//wEAAAAAAAEAAAABAAAAAQAAAP//AAABAAAAAAAAAAAA/////wEAAAAAAAAAAAAAAP//AAAAAAAAAQABAA==')};
+function playDartSound(kind){let a=dartSounds[kind]||dartSounds.hit;a.currentTime=0;a.play().catch(()=>{});}
+
+let dzctx, dzTimer, dzStep=0;
+function dzAudio(){dzctx=dzctx||new (window.AudioContext||window.webkitAudioContext)();dzctx.resume();return dzctx}
+function dzTone(f,d,vol,type='sine'){let c=dzAudio(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}
+function playDartSound(kind){if(document.getElementById('dzsound')?.checked===false)return;let v=(+document.getElementById('dzvolume')?.value||25)/100;dzTone(kind==='triple'?180:kind==='miss'?350:120,.15,v*.6,kind==='miss'?'sine':'triangle')}
+const dzChords=[[110,164.81,220,261.63],[87.31,130.81,174.61,220],[65.41,130.81,164.81,196],[98,146.83,196,246.94]];
+const dzLead=[440,0,523.25,659.25,523.25,0,440,392,349.23,440,523.25,0,440,349.23,329.63,0,392,523.25,659.25,783.99,659.25,523.25,392,0,493.88,587.33,659.25,587.33,493.88,440,392,0];
+function dzSongStep(){if(!document.getElementById('dzmusic').checked)return;let v=Number(document.getElementById('dzvolume').value)/100;let i=dzStep++%32,c=dzChords[Math.floor(i/8)];if(i%8===0){c.forEach(f=>dzTone(f,.95,v*.075,'sine'));dzTone(c[0]/2,.4,v*.18,'triangle')}if(i%2===0)dzTone(c[1],.18,v*.09,'triangle');if(dzLead[i])dzTone(dzLead[i],.28,v*.09,'sine');}
+document.addEventListener('change',e=>{if(e.target.id==='dzmusic'){clearInterval(dzTimer);dzStep=0;if(e.target.checked){dzAudio();dzSongStep();dzTimer=setInterval(dzSongStep,310)}}});
+document.addEventListener('click',e=>{if(e.target.id==='dztest')playDartSound('triple')});
+</script></body></html>
+<style>
+/* Final board interaction fix: never let decorative pseudo-elements cover SVG hit targets. */
+#board::before,#board::after{display:none!important;pointer-events:none!important}
+#board{overflow:hidden;touch-action:manipulation}
+#board svg{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
+#board svg path{pointer-events:visiblePainted;cursor:pointer}
+</style>
+
+<style>
+/* DARTZONE 170 BIG-FISH celebration */
+#fishingScene{
+  display:block!important;
+  height:clamp(150px,24vw,230px);
+  width:min(620px,88vw);
+  position:relative;
+  margin:0 auto 8px;
+  overflow:hidden;
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 70% 100%,rgba(44,160,255,.32),transparent 42%),
+    linear-gradient(180deg,rgba(8,25,48,.15),rgba(17,91,145,.32));
+}
+#fishingScene.hidden{display:none!important}
+#fishingScene .fishing-rod{
+  width:clamp(190px,42vw,330px);
+  height:8px;
+  left:7%;top:37%;
+  background:linear-gradient(90deg,#8c5425,#f0c36d 55%,#fff0bd);
+  box-shadow:0 0 12px #f4d18a88;
+  border-radius:20px;
+  transform-origin:left center;
+  animation:dzCast 1.45s ease-in-out infinite alternate;
+  z-index:3;
+}
+#fishingScene .fishing-line{
+  left:68%;top:15%;
+  height:clamp(85px,15vw,135px);
+  width:2px;
+  background:linear-gradient(#fff,#bdeaff);
+  transform-origin:top center;
+  animation:dzLine 1.45s ease-in-out infinite alternate;
+  z-index:2;
+}
+#fishingScene .fish{
+  left:61%;top:48%;
+  font-size:clamp(58px,10vw,94px);
+  line-height:1;
+  animation:dzFish 1.15s cubic-bezier(.35,.05,.6,1) infinite;
+  z-index:4;
+  filter:drop-shadow(0 10px 12px #0009);
+}
+#fishingScene .water{
+  left:23%;bottom:18px;width:62%;height:38px;
+  border-bottom:6px solid #53baff;
+  border-radius:50%;
+  box-shadow:0 9px 0 -2px #53baff88,0 18px 0 -5px #53baff55;
+  animation:dzRipple .8s ease-in-out infinite alternate;
+}
+#fishingScene::before{
+  content:"🎣";
+  position:absolute;left:4%;bottom:18px;
+  font-size:clamp(38px,6vw,58px);
+  z-index:5;transform:rotate(-12deg);
+  filter:drop-shadow(0 5px 5px #0008);
+}
+#fishingScene::after{
+  content:"💦  ✦  💦";
+  position:absolute;right:9%;bottom:28px;
+  font-size:clamp(18px,3vw,30px);
+  animation:dzSplash .65s ease-in-out infinite alternate;
+}
+.celebrate-fish .celebrate-title{
+  color:#65c7ff;
+  text-shadow:0 0 18px #3caeff,0 0 45px #0879d8,0 8px 30px #000;
+  animation:dzFishTitle .8s ease-in-out infinite alternate;
+}
+.celebrate-fish .celebrate-sub{color:#c7ff43;text-shadow:0 0 18px #c7ff43aa}
+@keyframes dzCast{0%{transform:rotate(-38deg)}55%{transform:rotate(5deg)}100%{transform:rotate(-18deg)}}
+@keyframes dzLine{0%{transform:rotate(-18deg);height:75px}100%{transform:rotate(17deg);height:135px}}
+@keyframes dzFish{0%{transform:translate(-28px,24px) rotate(-25deg) scale(.8)}35%{transform:translate(5px,-12px) rotate(8deg) scale(1.05)}65%{transform:translate(30px,-58px) rotate(18deg) scale(1.15)}100%{transform:translate(8px,2px) rotate(-8deg) scale(.9)}}
+@keyframes dzRipple{from{transform:scaleX(.82);opacity:.55}to{transform:scaleX(1.12);opacity:1}}
+@keyframes dzSplash{from{transform:translateY(5px) scale(.85);opacity:.55}to{transform:translateY(-13px) scale(1.15);opacity:1}}
+@keyframes dzFishTitle{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){
+ #fishingScene *,#fishingScene::before,#fishingScene::after,.celebrate-fish .celebrate-title{animation:none!important}
+}
+</style>
+
+<style>
+/* Dedicated High Finish celebration: animated trophy, light burst and confetti */
+.high-finish-scene{
+  position:relative;
+  width:min(560px,88vw);
+  height:clamp(150px,27vw,235px);
+  margin:0 auto 8px;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:26px;
+  background:
+    radial-gradient(ellipse at 50% 68%,rgba(255,196,65,.27),transparent 48%),
+    linear-gradient(180deg,rgba(18,28,49,.05),rgba(8,13,26,.36));
+}
+.high-finish-scene.hidden{display:none!important}
+.hf-rays{
+  position:absolute;inset:-55%;
+  background:repeating-conic-gradient(from 0deg at 50% 55%,rgba(255,211,106,.0) 0deg 8deg,rgba(255,211,106,.22) 8deg 10deg);
+  animation:hfRotate 16s linear infinite;
+}
+.hf-trophy{
+  position:absolute;left:50%;top:47%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(82px,16vw,142px);
+  line-height:1;
+  filter:drop-shadow(0 10px 20px #0008) drop-shadow(0 0 24px #ffd36a99);
+  animation:hfTrophy .85s cubic-bezier(.2,.85,.25,1.3) infinite alternate;
+  z-index:2;
+}
+.hf-stars{
+  position:absolute;inset:12% 0 auto;
+  color:#ffe39a;font-size:clamp(20px,4vw,34px);
+  font-weight:1000;letter-spacing:5px;text-align:center;
+  text-shadow:0 0 18px #ffd36a;
+  animation:hfTwinkle .65s ease-in-out infinite alternate;
+  z-index:3;
+}
+.hf-confetti{
+  position:absolute;left:0;right:0;bottom:12%;
+  font-size:clamp(22px,4vw,34px);
+  white-space:nowrap;text-align:center;
+  animation:hfConfetti .9s ease-in-out infinite alternate;
+  z-index:3;
+}
+.celebrate-high .celebrate-title{
+  color:#ffd36a;
+  text-shadow:0 0 16px #ffd36a,0 0 42px #ff9e28,0 8px 30px #000;
+  animation:hfTitle .7s ease-in-out infinite alternate;
+}
+.celebrate-high .celebrate-sub{
+  color:#fff0bd;
+  text-shadow:0 0 16px #ffbd4a;
+}
+@keyframes hfRotate{to{transform:rotate(360deg)}}
+@keyframes hfTrophy{from{transform:translate(-50%,-44%) scale(.86) rotate(-7deg)}to{transform:translate(-50%,-56%) scale(1.08) rotate(7deg)}}
+@keyframes hfTwinkle{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+@keyframes hfConfetti{from{transform:translateY(8px) rotate(-2deg);opacity:.65}to{transform:translateY(-8px) rotate(2deg);opacity:1}}
+@keyframes hfTitle{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){
+ .high-finish-scene *, .hf-rays, .celebrate-high .celebrate-title{animation:none!important}
+}
+</style>
+
+<style>
+/* High finish is specifically a 100+ checkout celebration. */
+#celebration.show #celebrationCard.celebrate-high #highFinishScene:not(.hidden){
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#highFinishScene:not(.hidden){display:block!important}
+#celebration.show .celebrate-card{position:relative;z-index:2}
+#celebration.show .celebrate-high .celebrate-title{
+  color:#ffd36a!important;
+  text-shadow:0 0 18px #ffd36a,0 0 48px #ff9e28,0 8px 30px #000!important;
+}
+#celebration.show .celebrate-high .celebrate-sub{
+  color:#fff0bd!important;
+}
+
+/* DARTZONE HIGH FINISH – expanded checkout celebration */
+.high-finish-scene{height:clamp(210px,34vw,310px);width:min(650px,92vw);border:1px solid #ffd36a66;box-shadow:0 0 55px #ffb52e30,inset 0 0 45px #ffcf5b18;background:radial-gradient(ellipse at 50% 56%,#ffca583d,transparent 45%),linear-gradient(145deg,#17233d,#080d19 72%)}
+.hf-rays{animation:hfRotate 8s linear infinite;opacity:.95}
+.hf-ring{position:absolute;width:170px;height:170px;left:50%;top:51%;border:3px solid #ffdc83;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 25px #ffc84f,inset 0 0 25px #ffc84f66;animation:hfRing 1.15s ease-out infinite;z-index:1}
+.hf-trophy{font-size:clamp(94px,18vw,156px);top:48%;animation:hfTrophy .72s cubic-bezier(.2,.85,.25,1.3) infinite alternate;filter:drop-shadow(0 12px 20px #000b) drop-shadow(0 0 34px #ffcf55)}
+.hf-score{position:absolute;z-index:4;left:50%;top:72%;transform:translateX(-50%);font-size:clamp(25px,5vw,43px);font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 0 18px #ffb52e,0 3px 8px #000;animation:hfScore .65s ease-in-out infinite alternate}
+.hf-label{position:absolute;z-index:4;top:7%;left:0;right:0;font-size:clamp(10px,1.8vw,15px);font-weight:1000;letter-spacing:clamp(2px,.7vw,6px);color:#ffe8b0;text-shadow:0 0 15px #ffc44d}
+.hf-stars{top:18%;font-size:clamp(19px,4vw,32px)}
+.hf-confetti{bottom:7%;font-size:clamp(23px,4vw,36px);animation:hfConfetti .55s ease-in-out infinite alternate}
+.celebrate-high .celebrate-title{font-size:clamp(58px,11vw,118px);letter-spacing:-3px;animation:hfTitle .55s ease-in-out infinite alternate}
+.celebrate-high .celebrate-sub{font-size:clamp(16px,2.7vw,26px);letter-spacing:clamp(2px,.6vw,5px);margin-top:16px}
+@keyframes hfRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}45%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.75)}}
+@keyframes hfScore{from{transform:translateX(-50%) scale(.92);opacity:.8}to{transform:translateX(-50%) scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hf-ring,.hf-score{animation:none!important}}
+</style>
+
+
+<style>
+/* BIG FISH MOBILE/TABLET ANIMATION FIX
+   Re-enable the fishing motion on touch devices and when the OS requests reduced motion.
+   The celebration is a deliberate game effect, so it must animate on phones/tablets too. */
+@media (max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #celebration.show #fishingScene:not(.hidden) .fishing-rod {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzCast 1.45s ease-in-out infinite alternate!important;
+    animation:dzCast 1.45s ease-in-out infinite alternate!important;
+    will-change:transform;
+  }
+  #celebration.show #fishingScene:not(.hidden) .fishing-line {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzLine 1.45s ease-in-out infinite alternate!important;
+    animation:dzLine 1.45s ease-in-out infinite alternate!important;
+    will-change:transform,height;
+  }
+  #celebration.show #fishingScene:not(.hidden) .fish {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzFish 1.15s cubic-bezier(.35,.05,.6,1) infinite!important;
+    animation:dzFish 1.15s cubic-bezier(.35,.05,.6,1) infinite!important;
+    will-change:transform;
+  }
+  #celebration.show #fishingScene:not(.hidden) .water {
+    position:absolute!important;
+    display:block!important;
+    -webkit-animation:dzRipple .8s ease-in-out infinite alternate!important;
+    animation:dzRipple .8s ease-in-out infinite alternate!important;
+    will-change:transform,opacity;
+  }
+  #celebration.show #fishingScene:not(.hidden)::after {
+    -webkit-animation:dzSplash .65s ease-in-out infinite alternate!important;
+    animation:dzSplash .65s ease-in-out infinite alternate!important;
+    will-change:transform,opacity;
+  }
+}
+</style>
