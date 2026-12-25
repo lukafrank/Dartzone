@@ -751,7 +751,10 @@ function addDart(v, botThrow = false){
   shots.push(v); current++; p.darts++; p.high = Math.max(p.high, v);
   const bust = remaining < 0 || (remaining === 1 && checkout === 'double') || (remaining === 0 && checkout === 'double' && v !== 50 && (v % 2 !== 0 || v > 40)) || (remaining === 0 && checkout === 'master' && !(v === 50 || (v <= 40 && v % 2 === 0) || v % 3 === 0));
   if (bust) {
-    p.turnSum -= shots.reduce((a, b) => a + b, 0);
+    // Bust: the whole visit scores zero, not just the invalid dart.
+    const visitBeforeBust = shots.slice(0, -1).reduce((a, b) => a + b, 0);
+    p.score = before + visitBeforeBust;
+    p.turnSum -= visitBeforeBust;
     p.visits.push(0); visits.push({name:p.name, score:0});
     toast(tr('bust')); say('Bust.');
     shots = []; current = 0; turn = (turn + 1) % players.length; announceCheckoutTurn(3500);
